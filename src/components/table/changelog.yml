@@ -27,3 +27,6 @@
 - date: 2024-02-21
   version: 5.2.0
   description: Added `govuk-table--small-text-until-tablet` modifier class.
+- date: 2026-11-30
+  version: 6.6.1
+  description: Added option to make tables horozontally scrollable, including guidance on making tables more viewable.
