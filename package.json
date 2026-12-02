@@ -41,7 +41,7 @@
     "lunr": "^2.3.9"
   },
   "devDependencies": {
-    "@axe-core/puppeteer": "^4.14.0",
+    "@axe-core/puppeteer": "^4.14.1",
     "@babel/core": "^7.29.16",
     "@babel/preset-env": "^7.29.14",
     "@eslint/js": "^10.0.1",
@@ -97,7 +97,7 @@
     "postcss-markdown": "^2.0.0",
     "postcss-scss": "^4.0.9",
     "prettier": "^3.10.1",
-    "puppeteer": "^25.18.1",
+    "puppeteer": "^25.19.0",
     "rollup": "^4.68.8",
     "sass": "^1.108.2",
     "sitemap": "^10.0.0",
