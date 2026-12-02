@@ -1,5 +1,5 @@
 ---
-title: Checkboxes Nunjucks macro options
+title: Checkboxes nunjucks
 parent: Checkboxes
 layout: layout-pane.njk
 ---
