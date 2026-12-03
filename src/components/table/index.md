@@ -63,14 +63,30 @@ To learn more about this, read guidance on [extending and modifying components i
 
 If possible, you should aim to have less data in your tables. If you have a lot of data, try to organise it into multiple tables or multiple pages.
 
-If you cannot split your data, you can use the CSS class `govuk-table--small-text-until-tablet`. This class reduces the size of the text on small screens so large amounts of data has more empty space around it. This makes it easier to visually differentiate between each piece of data when read on small screens.
+Tables with a lot of data can be difficult to use for users that:
 
-{% call govukInsetText() %}
+- need to use screen zoom
+- use devices with smaller screens
+- want to print a copy of the table
 
-  <p>The CSS class <code>govuk-table--small-text-until-tablet</code> is only available in version 5.2 of GOV.UK Frontend and later.</p>
-  <p>Read about <a href="/get-started/new-type-scale/">updating your service to use the new type scale</a>.</p>
-{% endcall %}
+If you cannot split your data, there’s a few things that might help make your table fit more easily on screens.
+
+### Adjust line breaks
+
+You can adjust line breaks so that data can split into multiple lines more often and keep columns from getting too wide.
+
+For specific long words in your table, you can use the govuk-!-text-break-word font override class along with the `<wbr>` HTML element.
+
+Also consider using CSS properties such as [`overflow wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap) or [`word break`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/word-break).
+
+### Use the `govuk-table--small-text-until-tablet` CSS class
+
+You can use the CSS class `govuk-table--small-text-until-tablet`. This class reduces the size of the text on small screens so large amounts of data has more empty space around it. This makes it easier to visually differentiate between each piece of data when read on small screens.
 
 You should not use this class on tables unless your table has a lot of data, because a smaller amount of data is easier to read if the text is larger.
 
 {{ example({ group: "components", item: "table", example: "lots-of-data", html: true, nunjucks: true, open: false, size: "m" }) }}
+
+### Make a table scrollable
+
+[ADD NEW GUIDANCE ON SCROLLABLE TABLE]
