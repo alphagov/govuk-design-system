@@ -61,7 +61,12 @@ module.exports = defineConfig({
     // code does not have a submit button. This is because we wrap our
     // examples in <form> elements to disable browser validation:
     // https://github.com/alphagov/govuk-design-system/pull/522
-    'wcag/h32': 'off'
+    'wcag/h32': 'off',
+
+    // HTML Validate prefers `role="none"` whereas we make heavy use of
+    // `role="presentation"`. Turn this off TEMPORARILY to so that we can keep
+    // HTML Validate up to date and investigate this in our own time.
+    'presentation-role-style': 'off'
   },
   elements: [
     'html5',
