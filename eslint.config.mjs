@@ -1,7 +1,6 @@
 import { fileURLToPath } from 'node:url'
 
 import JsConfigs from '@eslint/js'
-import MarkdownPlugin from '@eslint/markdown'
 import { defineConfig, globalIgnores, includeIgnoreFile } from 'eslint/config'
 import PrettierConfig from 'eslint-config-prettier'
 import xoConfig from 'eslint-config-xo'
@@ -279,10 +278,17 @@ export default defineConfig([
     }
   },
   {
-    // Enable markdown parser for `.md` files
-    name: 'govuk-design-system-parse-markdown',
+    // Enable markdown processor for `.md` files
+    // The XO config already configures recommended rules,
+    // sets up the plugin, and configures the language so markdown
+    // is parsed AST and rules can check if the Markdown structure is correct.
+    // https://github.com/xojs/eslint-config-xo/blob/main/source/markdown.js#L56-L69
+    name: 'govuk-design-system-process-markdown',
     files: ['**/*.md'],
-    extends: [MarkdownPlugin.configs.recommended],
+    // XO, however, does not set up the markdown plugin
+    // to let each code blocks be linted based on their language
+    // so we need to set it up as a processor
+    // https://eslint.org/docs/latest/extend/custom-processors
     processor: 'markdown/markdown'
   },
   {
@@ -351,6 +357,7 @@ export default defineConfig([
       'unicorn/no-for-each': 'off',
       'unicorn/no-global-object-property-assignment': 'off',
       'unicorn/no-negated-condition': 'off',
+      'unicorn/no-null': 'off',
       'unicorn/no-unnecessary-parameters': 'off',
       'unicorn/no-unsafe-string-replacement': 'off',
       'unicorn/no-useless-template-literals': 'off',
