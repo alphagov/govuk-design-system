@@ -42,7 +42,7 @@
 - date: 2020-11-23
   version: 3.10.0
   description: Added ability to set `inputmode` to change which keyboard type displays for mobile and tablet users.
-- date: 2021-05-18
+- date: 2022-05-18
   version: 4.1.0
   description: Removed `pattern="[0-9]*"` from input elements.
 - date: 2023-08-14
