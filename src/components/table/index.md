@@ -59,27 +59,27 @@ To learn more about this, read guidance on [extending and modifying components i
 
 {{ example({ group: "components", item: "table", example: "column-widths-custom-classes", html: true, nunjucks: true, open: false, size: "m" }) }}
 
-## Tables with a lot of data
+## Tables with lots of data
 
-If possible, you should aim to have less data in your tables. If you have a lot of data, try to organise it into multiple tables or multiple pages.
+Work to limit how much data you show in a table. If you need to show lots of data, consider splitting it across multiple tables or pages.
 
-Tables with a lot of data can be difficult to use for users that:
+Tables with lots of data can be difficult for users who:
 
-- need to use screen zoom
+- magnify their screen
 - use devices with smaller screens
 - want to print a copy of the table
 
-If you cannot split your data, there’s a few things that might help make your table fit more easily on screens.
+If you cannot split your data, there are other ways to make large tables easier to use.
 
-### Adjust line breaks
+### Allow text to wrap more often
 
-You can adjust line breaks so that data can split into multiple lines more often and keep columns from getting too wide.
+You can adjust line breaks to allow text wrapping more often to stop columns getting too wide.
 
-For specific long words in your table, you can use the govuk-!-text-break-word font override class along with the `<wbr>` HTML element.
+To break up long words, use the `govuk-!-text-break-word` font override class along with the `<wbr>` HTML element.
 
-Also consider using CSS properties such as [`overflow wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap) or [`word break`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/word-break).
+Also consider using CSS properties such as [`overflow-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap) or [`word-break`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/word-break).
 
-### Use the `govuk-table--small-text-until-tablet` CSS class
+### Show smaller text on smaller screens
 
 You can use the CSS class `govuk-table--small-text-until-tablet`. This class reduces the size of the text on small screens so large amounts of data has more empty space around it. This makes it easier to visually differentiate between each piece of data when read on small screens.
 
@@ -87,6 +87,10 @@ You should not use this class on tables unless your table has a lot of data, bec
 
 {{ example({ group: "components", item: "table", example: "lots-of-data", html: true, nunjucks: true, open: false, size: "m" }) }}
 
-### Make a table scrollable
+### Make wide tables scrollable
 
-[ADD NEW GUIDANCE ON SCROLLABLE TABLE]
+Sometimes, you might need to show data that makes a table too wide to fit on one screen.
+
+You can place a wide table in a scrollable pane, allowing users to scroll horizontally to see more content.
+
+Shadows appear at the edges of the table to show when there's more content to see.
