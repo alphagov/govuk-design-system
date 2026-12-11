@@ -88,6 +88,9 @@ $app-code-color: #d13118;
   // match top padding of the first item in the pane navigation so that the
   // breadcrumbs line up nicely
   margin-top: govuk-spacing(1);
+  margin-bottom: 0;
+  padding: govuk-spacing(4);
+  background-color: govuk-functional-colour(surface-background);
 }
 
 .app-content {
@@ -107,7 +110,7 @@ $app-code-color: #d13118;
   h5,
   h6,
   p,
-  ul:not(.app-tabs), // stylelint-disable-line selector-no-qualifying-type
+  ul:not(.app-tabs):not(.app-guidance-tabs), // stylelint-disable-line selector-no-qualifying-type
   ol,
   img,
   video,
@@ -349,4 +352,53 @@ pre .language-plaintext {
 // leaking into the component
 .app-nunjucks-options-list h4 {
   margin: 0;
+}
+
+.app-info-box {
+  margin-bottom: govuk-spacing(7);
+  padding: govuk-spacing(4);
+  padding-bottom: 0;
+  background-color: govuk-functional-colour(surface-background);
+
+  & h1 {
+    margin-bottom: 0;
+    padding-bottom: govuk-spacing(7);
+  }
+
+  & .app-page-navigation {
+    margin-bottom: 0;
+  }
+}
+
+.app-guidance-tabs {
+  @include govuk-font($size: 19);
+  display: flex;
+  max-width: 100%;
+  margin: 0 -20px govuk-spacing(4);
+  padding: 0 govuk-spacing(4);
+  border-top: 1px solid govuk-functional-colour(surface-border);
+  border-bottom: 1px solid govuk-functional-colour(surface-border);
+  background-color: govuk-functional-colour(surface-background);
+  list-style: none;
+}
+
+.app-guidance-tabs__item {
+  box-sizing: border-box;
+  margin-right: govuk-spacing(6);
+  padding: govuk-spacing(3) 0;
+  list-style: none;
+
+  &:last-child {
+    margin: 0;
+  }
+}
+
+.app-guidance-tabs__item--current {
+  @include govuk-typography-weight-bold;
+  border-bottom: 3px solid govuk-functional-colour(link);
+}
+
+.app-guidance-tabs__link {
+  @include govuk-link-style-no-underline;
+  @include govuk-link-style-no-visited-state;
 }
