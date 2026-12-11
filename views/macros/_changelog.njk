@@ -9,8 +9,8 @@
   {# Keep track of the previous row's date so we can hide repeated dates. #}
   {% set previousDate = null %}
 
-  <table class="govuk-table app-changelog-table">
-    <thead class="govuk-table__thead">
+  <table class="govuk-table app-table--merged-cells">
+    <thead class="govuk-table__head">
       <tr class="govuk-table__row">
         <th class="govuk-table__header" scope="col">Date</th>
         {%- if not guidanceOnly %}
@@ -19,11 +19,11 @@
         <th class="govuk-table__header" scope="col">Description</th>
       </tr>
     </thead>
-    <tbody class="govuk-table__tbody">
+    <tbody class="govuk-table__body">
       {%- for entry in entries %}
         {%- set date = entry.date | formatChangelogDate %}
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell app-changelog-table__date {%- if date == previousDate %} app-changelog-table__date--merged{% endif %}">
+          <td class="govuk-table__cell app-table__cell--nowrap {%- if date == previousDate %} app-table__cell--merged{% endif %}">
             {{ date }}
           </td>
           {%- if not guidanceOnly %}
