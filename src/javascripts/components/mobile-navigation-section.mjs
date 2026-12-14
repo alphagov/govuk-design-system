@@ -161,7 +161,7 @@ const attributesForHidingButton = {
  * @param {{[attributeName: string]: string}} attributes - The attributes to set
  */
 function setAttributes($element, attributes) {
-  for (const attributeName in attributes) {
+  for (const attributeName of Object.keys(attributes)) {
     $element.setAttribute(attributeName, attributes[attributeName])
   }
 }

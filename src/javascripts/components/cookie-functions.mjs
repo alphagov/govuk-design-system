@@ -126,7 +126,9 @@ export function setConsentCookie(options) {
 
   // Merge current cookie preferences and new preferences
   for (const option in options) {
-    cookieConsent[option] = options[option]
+    if (Object.prototype.hasOwnProperty.call(options, option)) {
+      cookieConsent[option] = options[option]
+    }
   }
 
   // Essential cookies cannot be deselected, ignore this cookie type
@@ -250,7 +252,7 @@ function userAllowsCookie(cookieName) {
     cookiePreferences = DEFAULT_COOKIE_CONSENT
   }
 
-  for (const category in COOKIE_CATEGORIES) {
+  for (const category of Object.keys(COOKIE_CATEGORIES)) {
     const cookiesInCategory = COOKIE_CATEGORIES[category]
 
     if (cookiesInCategory.indexOf(cookieName) !== '-1') {

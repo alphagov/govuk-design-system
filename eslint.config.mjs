@@ -266,7 +266,16 @@ export default defineConfig([
       'unicorn/prefer-global-this': 'off',
 
       // `replaceAll()` doesn't meet our browser support
-      'unicorn/prefer-string-replace-all': 'off'
+      'unicorn/prefer-string-replace-all': 'off',
+
+      // Tries to pick the most appropriate object iterable method for a given
+      // scenario which can include `Object.entries`, which doesn't meet our
+      // browser support. Unfortunately there's no further options to configure
+      // this rule beyond turning it off.
+      'unicorn/prefer-object-iterable-methods': 'off',
+
+      // Clashes with `es-x/no-object-hasown`
+      'prefer-object-has-own': 'off'
     }
   },
   {
@@ -339,7 +348,6 @@ export default defineConfig([
     // XO rules that our code breaks and we still need to review
     name: 'govuk-design-system-xo-migration',
     rules: {
-      'guard-for-in': 'off',
       'no-await-in-loop': 'off',
       'no-shadow': 'off',
       'regexp/no-super-linear-backtracking': 'off',
