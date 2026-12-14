@@ -53,7 +53,22 @@ export default defineConfig([
       // of our browser support
       'unicorn/prefer-dom-node-html-methods': 'off',
       // `CSS.escape` isn't supported by Edge 16-18
-      'unicorn/require-css-escape': 'off'
+      'unicorn/require-css-escape': 'off',
+      // Some properties come from 3rd party APIs whose casing we can't control
+      camelcase: [
+        'error',
+        {
+          allow: [
+            'event_data',
+            'issue_number',
+            'comment_id',
+            'indent_size',
+            'max_preserve_newlines',
+            'wrap_attributes',
+            'case_insensitive'
+          ]
+        }
+      ]
     }
   },
   {
@@ -324,7 +339,6 @@ export default defineConfig([
     // XO rules that our code breaks and we still need to review
     name: 'govuk-design-system-xo-migration',
     rules: {
-      camelcase: 'off',
       'guard-for-in': 'off',
       'new-cap': 'off',
       'no-await-in-loop': 'off',
