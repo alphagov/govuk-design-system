@@ -36,12 +36,12 @@ const config = {
     {
       label: 'History',
       url: 'history',
-      pageTitle: 'Change history'
+      pageTitle: 'history'
     },
     {
       label: 'Use with Nunjucks',
       url: 'nunjucks',
-      pageTitle: 'Nunjucks macro options'
+      pageTitle: 'nunjucks'
     }
   ]
 }

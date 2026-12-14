@@ -25,7 +25,7 @@
 }
 
 .app-subnav__section-item--current {
-  $_current-indicator-width: 4px;
+  $_current-indicator-width: 5px;
   margin-left: -(govuk-spacing(2) + $_current-indicator-width);
   padding-left: govuk-spacing(2);
   border-left: $_current-indicator-width solid govuk-colour("blue");
