@@ -25,7 +25,7 @@ let inputDebounceTimer = null
 
 // We want to wait a bit before firing events to indicate that
 // someone is looking at a result and not that it's come up in passing.
-const DEBOUNCE_TIME_TO_WAIT = () => {
+const debounceTimeToWait = () => {
   // We want to be able to reduce this timeout in order to make sure
   // our tests do not run very slowly.
   // @ts-expect-error Property does not exist on window
@@ -142,7 +142,7 @@ class Search extends Component {
     clearTimeout(inputDebounceTimer)
     inputDebounceTimer = setTimeout(() => {
       trackSearchResults(searchQuery, searchResults)
-    }, DEBOUNCE_TIME_TO_WAIT())
+    }, debounceTimeToWait())
 
     this.renderResults()
   }

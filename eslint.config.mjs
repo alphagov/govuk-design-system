@@ -326,7 +326,6 @@ export default defineConfig([
     rules: {
       camelcase: 'off',
       'guard-for-in': 'off',
-      'new-cap': 'off',
       'no-await-in-loop': 'off',
       'no-shadow': 'off',
       'regexp/no-super-linear-backtracking': 'off',

@@ -42,20 +42,20 @@ const DEFAULT_COOKIE_CONSENT = {
  * Set, get, and delete cookies.
  *
  *   Setting a cookie:
- *   Cookie('hobnob', 'tasty', { days: 30 })
+ *   handleCookie('hobnob', 'tasty', { days: 30 })
  *
  *   Reading a cookie:
- *   Cookie('hobnob')
+ *   handleCookie('hobnob')
  *
  *   Deleting a cookie:
- *   Cookie('hobnob', null)
+ *   handleCookie('hobnob', null)
  *
  * @param {string} name - Cookie name
  * @param {string | false | null} [value] - Cookie value
  * @param {{ days?: number }} [options] - Cookie options
  * @returns {string | null | undefined} - Returns value when setting or deleting
  */
-export function Cookie(name, value, options) {
+export function handleCookie(name, value, options) {
   if (value !== undefined) {
     if (value === false || value === null) {
       deleteCookie(name)
@@ -184,7 +184,7 @@ export function resetCookies() {
 
       cookiesInCategory.forEach((cookie) => {
         // Delete cookie
-        Cookie(cookie, null)
+        handleCookie(cookie, null)
       })
     }
   }
@@ -204,7 +204,7 @@ export function removeUACookies() {
     '_gat_UA-26179049-17',
     '_gat_UA-116229859-1'
   ]) {
-    Cookie(UACookie, null)
+    handleCookie(UACookie, null)
   }
 }
 
@@ -318,7 +318,7 @@ function setCookie(name, value, options) {
  * @param {string} name - Cookie name
  */
 function deleteCookie(name) {
-  if (Cookie(name)) {
+  if (handleCookie(name)) {
     // Cookies need to be deleted in the same level of specificity in which they were set
     // If a cookie was set with a specified domain, it needs to be specified when deleted
     // If a cookie wasn't set with the domain attribute, it shouldn't be there when deleted
