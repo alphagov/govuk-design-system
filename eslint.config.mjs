@@ -348,7 +348,6 @@ export default defineConfig([
     // XO rules that our code breaks and we still need to review
     name: 'govuk-design-system-xo-migration',
     rules: {
-      'no-shadow': 'off',
       'regexp/no-super-linear-backtracking': 'off',
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
