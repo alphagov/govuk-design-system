@@ -149,6 +149,6 @@ export default class CookiesPage extends Component {
    * @returns {string | null} Cookie type
    */
   getCookieType($cookieFormFieldset) {
-    return $cookieFormFieldset.getAttribute('data-cookie-type')
+    return $cookieFormFieldset.dataset.cookieType
   }
 }

@@ -36,7 +36,7 @@ export default class AppTabs extends Component {
     this.resetTabs()
 
     // Show the first panel already open if the `open` attribute is present
-    if (this.$root.hasAttribute('data-open')) {
+    if (this.$root.dataset.open) {
       this.openPanel(this.$panels[0].id)
     }
   }
@@ -89,7 +89,7 @@ export default class AppTabs extends Component {
       // ...construct a button equivalent of each anchor...
       const $button = document.createElement('button')
       $button.setAttribute('aria-controls', $tab.getAttribute('aria-controls'))
-      $button.setAttribute('data-track', $tab.getAttribute('data-track'))
+      $button.dataset.track = $tab.dataset.track
       $button.classList.add('app-tabs__heading-button')
       $button.innerHTML = $tab.innerHTML
       // ...bind controls...
