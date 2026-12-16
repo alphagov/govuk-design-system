@@ -36,7 +36,7 @@ const debounceTimeToWait = () => {
 /**
  * Website search
  */
-class Search extends Component {
+export default class Search extends Component {
   static moduleName = 'app-search'
 
   /**
@@ -244,8 +244,6 @@ class Search extends Component {
     }
   }
 }
-
-export default Search
 
 /**
  * @typedef SearchResult

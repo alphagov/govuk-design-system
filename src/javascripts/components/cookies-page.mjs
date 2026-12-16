@@ -5,7 +5,7 @@ import { getConsentCookie, setConsentCookie } from './cookie-functions.mjs'
 /**
  * Website cookies page
  */
-class CookiesPage extends Component {
+export default class CookiesPage extends Component {
   static moduleName = 'app-cookies-page'
 
   /**
@@ -152,5 +152,3 @@ class CookiesPage extends Component {
     return $cookieFormFieldset.getAttribute('data-cookie-type')
   }
 }
-
-export default CookiesPage

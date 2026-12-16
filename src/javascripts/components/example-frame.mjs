@@ -10,7 +10,7 @@ import iFrameResize from 'iframe-resizer/js/iframeResizer.js'
  * @param {Element} $module - HTML element to use for example
  * @augments Component<HTMLIFrameElement>
  */
-class ExampleFrame extends Component {
+export default class ExampleFrame extends Component {
   static moduleName = 'app-example-frame'
 
   /**
@@ -40,5 +40,3 @@ class ExampleFrame extends Component {
     }
   }
 }
-
-export default ExampleFrame

@@ -3,7 +3,7 @@ import { Component } from 'govuk-frontend'
 /**
  * Website back to top link
  */
-class BackToTop extends Component {
+export default class BackToTop extends Component {
   static moduleName = 'app-back-to-top'
 
   /**
@@ -64,5 +64,3 @@ class BackToTop extends Component {
     observer.observe($subNav)
   }
 }
-
-export default BackToTop

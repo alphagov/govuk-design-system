@@ -13,7 +13,7 @@ const scrollContainerResizeObserver = new window.ResizeObserver((entries) => {
 /**
  *
  */
-class ScrollContainer extends Component {
+export default class ScrollContainer extends Component {
   static moduleName = 'app-scroll-container'
 
   /**
@@ -51,5 +51,3 @@ class ScrollContainer extends Component {
     scrollContainerResizeObserver.observe(this.$root)
   }
 }
-
-export default ScrollContainer

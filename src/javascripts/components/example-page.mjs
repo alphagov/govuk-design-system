@@ -7,7 +7,7 @@ import 'iframe-resizer/js/iframeResizer.contentWindow.js'
 /**
  * Website example page
  */
-class ExamplePage {
+export default class ExamplePage {
   /**
    * @param {Document} $module - HTML document
    */
@@ -43,5 +43,3 @@ class ExamplePage {
     })
   }
 }
-
-export default ExamplePage

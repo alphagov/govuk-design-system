@@ -12,7 +12,7 @@ const cookieConfirmationRejectSelector = '.js-cookie-banner-confirmation-reject'
 /**
  * Website cookie banner
  */
-class CookieBanner extends ConfigurableComponent {
+export default class CookieBanner extends ConfigurableComponent {
   static moduleName = 'govuk-cookie-banner'
   static defaults = {
     cookieCategory: 'analytics'
@@ -162,5 +162,3 @@ class CookieBanner extends ConfigurableComponent {
  * @typedef {object} CookieBannerConfig
  * @property {string} [cookieCategory] - category of cookie that the user is accepting/declining
  */
-
-export default CookieBanner

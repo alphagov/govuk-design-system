@@ -10,7 +10,7 @@ import { Component } from 'govuk-frontend'
  * - desktop tabs - the controls to show, hide or switch panels on tablet/desktop
  * - panels - the content that is shown/hidden/switched; same across all breakpoints
  */
-class AppTabs extends Component {
+export default class AppTabs extends Component {
   static moduleName = 'app-tabs'
 
   /**
@@ -226,5 +226,3 @@ class AppTabs extends Component {
     return document.getElementById(panelId)
   }
 }
-
-export default AppTabs
