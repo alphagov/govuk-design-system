@@ -32,6 +32,7 @@ If you want to contact the team you can [get in touch via email or Slack](/conta
 - Lewis Darlow – Interaction Designer
 - Lou Knowles – Delivery Manager
 - Mia Allers – Senior Graphic Designer
+- Muhammad Hussain – Performance Analyst
 - Nick Colley – Senior Frontend Developer
 - Owen Jones – Senior Frontend Developer
 - Romaric Pascal – Senior Frontend Developer
