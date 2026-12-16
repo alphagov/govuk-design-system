@@ -110,7 +110,7 @@ class MobileNavigationSection extends Component {
    */
   createSubNav() {
     const $template = this.$root.querySelector('template')
-    return $template.content.cloneNode(true).children[0]
+    return $template.content.cloneNode(true).firstElementChild
   }
 
   /**
