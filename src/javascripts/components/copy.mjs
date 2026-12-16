@@ -11,7 +11,7 @@ class Copy extends Component {
    * Check if ClipboardJS is supported
    */
   static checkSupport() {
-    Component.checkSupport()
+    super.isSupported()
 
     if (!ClipboardJS.isSupported()) {
       throw new Error('ClipboardJS not supported in this browser')

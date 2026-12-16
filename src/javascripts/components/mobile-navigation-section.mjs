@@ -10,7 +10,7 @@ class MobileNavigationSection extends Component {
    * Check if --govuk-breakpoint-tablet is available
    */
   static checkSupport() {
-    Component.checkSupport()
+    super.checkSupport()
 
     if (
       !getComputedStyle(document.documentElement).getPropertyValue(

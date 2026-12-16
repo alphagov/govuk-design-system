@@ -20,7 +20,7 @@ class ScrollContainer extends Component {
    * Checks if ResizeObserver supported
    */
   static isSupported() {
-    Component.checkSupport()
+    super.checkSupport()
 
     if (!('ResizeObserver' in window)) {
       throw new Error('Browser does not support ResizeObserver')

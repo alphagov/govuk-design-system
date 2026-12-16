@@ -19,7 +19,7 @@ class CookieBanner extends ConfigurableComponent {
   static checkSupport() {
     super.checkSupport()
 
-    if (CookieBanner.onCookiesPage()) {
+    if (this.onCookiesPage()) {
       throw new Error('Cancelled initialisation as on cookie page')
     }
   }
