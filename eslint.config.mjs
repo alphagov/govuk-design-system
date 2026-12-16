@@ -68,7 +68,14 @@ export default defineConfig([
             'case_insensitive'
           ]
         }
-      ]
+      ],
+      // Ignore linting '__tests__' as this rule doesn't respect trailing
+      // underscored directories like this.
+      // This is resolved in eslint-plugin-unicorn v81.0.2. However we're
+      // currently on v80.0.0, via eslint-config-xo v8.0.0. This can be removed
+      // once eslint-config-xo upgrades to include
+      // eslint-plugin-unicorn =< v81.0.2
+      'unicorn/filename-case': ['error', { ignore: ['__tests__'] }]
     }
   },
   {
@@ -357,7 +364,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/filename-case': 'off',
       'unicorn/import-style': 'off',
       'unicorn/logical-assignment-operators': 'off',
       'unicorn/max-nested-calls': 'off',
