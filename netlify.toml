@@ -38,10 +38,10 @@
   to = "/form-success"
   status = 301
 
-# Proxy requests for security.txt to the centralised Government Security
+# Proxy requests for security.txt to the Cabinet Office Cyber Security
 # vulnerability disclosure policy (VDP)
 #
-# https://github.com/co-cddo/gc3-vuln-reporting-iac
+# https://github.com/CO-Cyber-Security/security.txt
 
 [[redirects]]
   from = "/.well-known/security.txt"
