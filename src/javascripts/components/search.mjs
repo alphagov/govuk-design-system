@@ -201,7 +201,7 @@ class Search extends Component {
       elem.textContent = result.title
 
       // Title split into words
-      const words = result.title.match(/\w+/g) || []
+      const words = result.title.match(/\w+/gu) || []
 
       // Title words that start with the query
       const matchedWords = startsWithFilter(words, searchQuery)
@@ -213,7 +213,7 @@ class Search extends Component {
         // Aliases containing words that start with the query
         const matchedAliases = aliases.reduce((aliasesFiltered, alias) => {
           const aliasWordsMatched = startsWithFilter(
-            alias.match(/\w+/g) || [],
+            alias.match(/\w+/gu) || [],
             searchQuery
           )
 

@@ -275,7 +275,12 @@ export default defineConfig([
       'unicorn/prefer-object-iterable-methods': 'off',
 
       // Clashes with `es-x/no-object-hasown`
-      'prefer-object-has-own': 'off'
+      'prefer-object-has-own': 'off',
+
+      // Require the 'u' flag for managing unicode regexp inputs instead of the
+      // 'v' flag, which this rule prefers by default, as 'v' is only available
+      // from ES2025 onwards
+      'require-unicode-regexp': ['error', { requireFlag: 'u' }]
     }
   },
   {
@@ -352,7 +357,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'require-unicode-regexp': 'off',
       'unicorn/better-dom-traversing': 'off',
       'unicorn/class-reference-in-static-methods': 'off',
       'unicorn/consistent-boolean-name': 'off',
