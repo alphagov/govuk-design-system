@@ -301,7 +301,10 @@ export default defineConfig([
       // Require the 'u' flag for managing unicode regexp inputs instead of the
       // 'v' flag, which this rule prefers by default, as 'v' is only available
       // from ES2025 onwards
-      'require-unicode-regexp': ['error', { requireFlag: 'u' }]
+      'require-unicode-regexp': ['error', { requireFlag: 'u' }],
+
+      // Logical assignment operators don't meet our browser support
+      'unicorn/logical-assignment-operators': 'off'
     }
   },
   {
@@ -378,7 +381,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/logical-assignment-operators': 'off',
       'unicorn/max-nested-calls': 'off',
       'unicorn/name-replacements': 'off',
       'unicorn/no-anonymous-default-export': 'off',
