@@ -212,29 +212,32 @@ describe('Site search', () => {
         (layer) => layer.ecommerce
       ).map((layer) => layer.ecommerce.items)[0]
 
+      const siteSearchSchema = {
+        event: 'site_search',
+        event_data: {
+          action: 'results',
+          text: 'g'
+        }
+      }
+      const viewItemListSchema = {
+        event: 'view_item_list',
+        ecommerce: {
+          items: expect.arrayContaining([
+            expect.objectContaining({
+              name: expect.any(String),
+              category: expect.any(String),
+              list: 'g',
+              position: expect.any(Number)
+            })
+          ])
+        }
+      }
+
       expect(items.length).toEqual($searchOptions.length)
       expect(GoogleTagManagerDataLayer).toEqual(
         expect.arrayContaining([
-          expect.objectContaining({
-            event: 'site_search',
-            event_data: {
-              action: 'results',
-              text: 'g'
-            }
-          }),
-          expect.objectContaining({
-            event: 'view_item_list',
-            ecommerce: {
-              items: expect.arrayContaining([
-                expect.objectContaining({
-                  name: expect.any(String),
-                  category: expect.any(String),
-                  list: 'g',
-                  position: expect.any(Number)
-                })
-              ])
-            }
-          })
+          expect.objectContaining(siteSearchSchema),
+          expect.objectContaining(viewItemListSchema)
         ])
       )
     })
@@ -260,31 +263,34 @@ describe('Site search', () => {
         () => globalThis.dataLayer
       )
 
+      const siteSearchSchema = {
+        event: 'site_search',
+        event_data: {
+          action: 'click',
+          text: expect.stringContaining('g'),
+          section: expect.any(String)
+        }
+      }
+      const selectItemSchema = {
+        event: 'select_item',
+        ecommerce: {
+          items: expect.arrayContaining([
+            expect.objectContaining({
+              name: expect.any(String),
+              category: expect.any(String),
+              list: 'g',
+              position: 2
+            })
+          ])
+        }
+      }
+
       expect(GoogleTagManagerDataLayer).toEqual(
         expect.arrayContaining([
-          expect.objectContaining({
-            event: 'site_search',
-            event_data: {
-              action: 'click',
-              text: expect.stringContaining('g'),
-              section: expect.any(String)
-            }
-          }),
+          expect.objectContaining(siteSearchSchema),
+          expect.objectContaining(selectItemSchema),
           expect.objectContaining({
             ecommerce: null
-          }),
-          expect.objectContaining({
-            ecommerce: {
-              items: expect.arrayContaining([
-                expect.objectContaining({
-                  name: expect.any(String),
-                  category: expect.any(String),
-                  list: 'g',
-                  position: 2
-                })
-              ])
-            },
-            event: 'select_item'
           })
         ])
       )
@@ -302,14 +308,14 @@ describe('Site search', () => {
         () => globalThis.dataLayer
       )
 
+      const redactedEmailSchema = {
+        event_data: expect.objectContaining({
+          text: '[REDACTED EMAIL]'
+        })
+      }
+
       expect(GoogleTagManagerDataLayer).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            event_data: expect.objectContaining({
-              text: '[REDACTED EMAIL]'
-            })
-          })
-        ])
+        expect.arrayContaining([expect.objectContaining(redactedEmailSchema)])
       )
     })
 
@@ -325,14 +331,14 @@ describe('Site search', () => {
         () => globalThis.dataLayer
       )
 
+      const redactedNumberSchema = {
+        event_data: expect.objectContaining({
+          text: '[REDACTED NUMBER]'
+        })
+      }
+
       expect(GoogleTagManagerDataLayer).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            event_data: expect.objectContaining({
-              text: '[REDACTED NUMBER]'
-            })
-          })
-        ])
+        expect.arrayContaining([expect.objectContaining(redactedNumberSchema)])
       )
     })
   })

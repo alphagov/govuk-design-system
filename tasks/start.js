@@ -8,6 +8,9 @@ const { browsersync: browserSyncConfig, paths } = require('../config') // Specif
 const nunjucksTransformer = require('../lib/jstransformer-nunjucks')
 const metalsmith = require('../lib/metalsmith') // Configured static site generator
 
+const govukFrontendPackageJson = dirname(
+  require.resolve('govuk-frontend/package.json')
+)
 let bs
 let nunjucksWatcher
 
@@ -37,7 +40,7 @@ metalsmith
   .watch([
     slash(paths.source),
     slash(paths.views),
-    slash(dirname(require.resolve('govuk-frontend/package.json')))
+    slash(govukFrontendPackageJson)
   ])
 
   // Build to destination directory
