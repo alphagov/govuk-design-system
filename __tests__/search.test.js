@@ -1,7 +1,7 @@
 const { goTo, getProperty, typeText } = require('./helpers/puppeteer.js')
 
 // Regex that can be used to match on fingerprinted search index files
-const isSearchIndex = /.*\/search-index(-[0-9a-f]{32})?.json$/v
+const searchIndexMatch = /.*\/search-index(-[0-9a-f]{32})?.json$/v
 
 describe('Site search', () => {
   let $module
@@ -104,7 +104,9 @@ describe('Site search', () => {
 
     // Abort requests to search index
     page.on('request', (request) =>
-      isSearchIndex.test(request.url()) ? request.abort() : request.continue()
+      searchIndexMatch.test(request.url())
+        ? request.abort()
+        : request.continue()
     )
 
     // Reload page again
@@ -126,7 +128,7 @@ describe('Site search', () => {
     // Intentionally make the search-index request hang
     page.on(
       'request',
-      (request) => isSearchIndex.test(request.url()) || request.continue()
+      (request) => searchIndexMatch.test(request.url()) || request.continue()
     )
 
     // Reload page again
