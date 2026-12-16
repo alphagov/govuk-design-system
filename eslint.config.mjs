@@ -183,6 +183,20 @@ export default defineConfig([
         {
           markers: ['#']
         }
+      ],
+
+      // Use `unicorn/import-style` but allow named imports from `node:path`.
+      // This is an opinion that unicorn has specifically about `node:path` on
+      // the basis that "it is good to use default import as they have similar
+      // functions, all likely to be utilised". We tend to use specific named
+      // imports across the codebase vs the whole suite of `node:path`, plus
+      // we use the variable name "path" in several places. Unpicking this is
+      // a lot of effort for very little benefit.
+      'unicorn/import-style': [
+        'error',
+        {
+          styles: { path: { named: true } }
+        }
       ]
     },
     settings: {
@@ -364,7 +378,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/import-style': 'off',
       'unicorn/logical-assignment-operators': 'off',
       'unicorn/max-nested-calls': 'off',
       'unicorn/name-replacements': 'off',
