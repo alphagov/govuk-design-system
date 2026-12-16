@@ -357,7 +357,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/consistent-class-member-order': 'off',
       'unicorn/default-export-style': 'off',
       'unicorn/dom-node-dataset': 'off',
       'unicorn/filename-case': 'off',

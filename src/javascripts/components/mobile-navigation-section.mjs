@@ -24,26 +24,6 @@ class MobileNavigationSection extends Component {
   }
 
   /**
-   * @returns {boolean} Whether the section is expanded
-   */
-  get expanded() {
-    return this.$button.getAttribute('aria-expanded') === 'true'
-  }
-
-  /**
-   * @param {boolean} value - Whether the section is expanded
-   */
-  set expanded(value) {
-    this.$button.setAttribute('aria-expanded', `${value}`)
-
-    if (value) {
-      this.$subnav.removeAttribute('hidden')
-    } else {
-      this.$subnav.setAttribute('hidden', '')
-    }
-  }
-
-  /**
    * @param {Element} $root - HTML element
    */
   constructor($root) {
@@ -82,6 +62,26 @@ class MobileNavigationSection extends Component {
     this.$button.addEventListener('click', (event) => {
       this.expanded = !this.expanded
     })
+  }
+
+  /**
+   * @returns {boolean} Whether the section is expanded
+   */
+  get expanded() {
+    return this.$button.getAttribute('aria-expanded') === 'true'
+  }
+
+  /**
+   * @param {boolean} value - Whether the section is expanded
+   */
+  set expanded(value) {
+    this.$button.setAttribute('aria-expanded', `${value}`)
+
+    if (value) {
+      this.$subnav.removeAttribute('hidden')
+    } else {
+      this.$subnav.setAttribute('hidden', '')
+    }
   }
 
   /**

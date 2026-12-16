@@ -28,14 +28,6 @@ class ScrollContainer extends Component {
   }
 
   /**
-   * @param {Element} $module - HTML element
-   */
-  constructor($module) {
-    super($module)
-    scrollContainerResizeObserver.observe(this.$root)
-  }
-
-  /**
    * Checks if the elements scrollable width or height is greater than the
    * width or height the element is being rendered at.
    *
@@ -49,6 +41,14 @@ class ScrollContainer extends Component {
       $element.scrollHeight > $element.clientHeight ||
       $element.scrollWidth > $element.clientWidth
     )
+  }
+
+  /**
+   * @param {Element} $module - HTML element
+   */
+  constructor($module) {
+    super($module)
+    scrollContainerResizeObserver.observe(this.$root)
   }
 }
 
