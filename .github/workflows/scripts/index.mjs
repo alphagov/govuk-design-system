@@ -134,11 +134,19 @@ export async function comment(
   `
 
   // Find GitHub issue comment with marker `<!-- Example -->`
-  const comment = await getComment({ github, context }, issueNumber, marker)
+  const retrievedComment = await getComment(
+    { github, context },
+    issueNumber,
+    marker
+  )
 
   // Update exist GitHub issue comment or create a new one
-  await (comment?.id
-    ? issues.updateComment({ ...parameters, body, comment_id: comment.id })
+  await (retrievedComment?.id
+    ? issues.updateComment({
+        ...parameters,
+        body,
+        comment_id: retrievedComment.id
+      })
     : issues.createComment({ ...parameters, body }))
 }
 
@@ -157,7 +165,7 @@ function processDiffTxt() {
       // Get rid of stray spaces to avoid pain when processing this map later
       .map((change) => {
         // The status letter and file path are split by a tab character
-        const [status, fileName] = change.trim().split(/\s+/, 2)
+        const [status, fileName] = change.trim().split(/\s+/v, 2)
         return {
           fileName,
           status
