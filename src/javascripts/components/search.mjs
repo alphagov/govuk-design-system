@@ -197,8 +197,8 @@ export default class Search extends Component {
 
     // Add rest of the data here to build the item
     if (result) {
-      const elem = document.createElement('span')
-      elem.textContent = result.title
+      const resultElement = document.createElement('span')
+      resultElement.textContent = result.title
 
       // Title split into words
       const words = result.title.match(/\w+/gu) || []
@@ -226,7 +226,7 @@ export default class Search extends Component {
           const aliasesContainer = document.createElement('span')
           aliasesContainer.className = 'app-site-search__aliases'
           aliasesContainer.textContent = matchedAliases.join(', ')
-          elem.appendChild(aliasesContainer)
+          resultElement.appendChild(aliasesContainer)
         }
       }
 
@@ -238,9 +238,9 @@ export default class Search extends Component {
       visuallyHiddenComma.className = 'govuk-visually-hidden'
       visuallyHiddenComma.innerHTML = ', '
 
-      elem.appendChild(visuallyHiddenComma)
-      elem.appendChild(section)
-      return elem.innerHTML
+      resultElement.appendChild(visuallyHiddenComma)
+      resultElement.appendChild(section)
+      return resultElement.innerHTML
     }
   }
 }

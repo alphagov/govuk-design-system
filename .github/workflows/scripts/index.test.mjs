@@ -19,15 +19,15 @@ const mockFilesList = [
 ]
 
 // Mock parent directory and file system to enable mocking `fs` functions
-const mockParentDir = 'mock-files/govuk-design-system'
+const mockParentDirectory = 'mock-files/govuk-design-system'
 // Pass in all the files from `mockFileList` plus a Button changelog which we
 // use when testing `getFilesWithUnchangedSiblings`
 const mockFilesystem = [
-  `${mockParentDir}/${mockFilesList[0]}`,
-  `${mockParentDir}/${mockFilesList[1]}`,
-  `${mockParentDir}/${mockFilesList[2]}`,
-  `${mockParentDir}/${mockFilesList[3]}`,
-  `${mockParentDir}/src/components/button/changelog.yml`
+  `${mockParentDirectory}/${mockFilesList[0]}`,
+  `${mockParentDirectory}/${mockFilesList[1]}`,
+  `${mockParentDirectory}/${mockFilesList[2]}`,
+  `${mockParentDirectory}/${mockFilesList[3]}`,
+  `${mockParentDirectory}/src/components/button/changelog.yml`
 ]
 
 describe('Github action helpers', () => {
@@ -93,7 +93,7 @@ describe('Github action helpers', () => {
       expect(
         getFilesWithUnchangedSiblings(
           mockFilesList,
-          mockParentDir,
+          mockParentDirectory,
           'index.md',
           'changelog.yml'
         )

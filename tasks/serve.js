@@ -12,9 +12,9 @@ browserSync.init(
     // Serve files from directory
     server: paths.public
   },
-  (err, bs) => {
-    if (err) {
-      console.error('Encountered an error starting the local server:', err)
+  (error, bs) => {
+    if (error) {
+      console.error('Encountered an error starting the local server:', error)
     } else {
       console.log(
         `Server started at http://localhost:${bs.options.get('port')}`

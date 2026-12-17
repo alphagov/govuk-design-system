@@ -6,13 +6,11 @@
 module.exports = function (api) {
   const isBrowser = !api.env('test')
 
-  const browserslistEnv = isBrowser ? 'javascripts' : 'node'
-
   const presets = [
     [
       '@babel/preset-env',
       {
-        browserslistEnv,
+        browserslistEnv: isBrowser ? 'javascripts' : 'node',
         // Apply bug fixes to avoid transforms
         bugfixes: true,
 

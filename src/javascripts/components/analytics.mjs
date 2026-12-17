@@ -1,7 +1,7 @@
 /* eslint-disable-next-line jsdoc/ts-ban-ts-comment */
 // @ts-nocheck
 
-/* eslint-disable max-params --
+/* eslint-disable max-params,unicorn/name-replacements --
  * `loadAnalytics` is vendor code so we don't want to edit it too much as this
  * may have unintended consequences
  **/
@@ -29,7 +29,7 @@ export function loadAnalytics() {
   }
 }
 
-/* eslint-enable max-params */
+/* eslint-enable max-params,unicorn/name-replacements */
 
 /**
  * Push to Google Analytics

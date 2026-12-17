@@ -44,9 +44,9 @@ metalsmith
   ])
 
   // Build to destination directory
-  .build((err, files) => {
-    if (err) {
-      throw err
+  .build((error, files) => {
+    if (error) {
+      throw error
     }
 
     if (metalsmith.watch()) {

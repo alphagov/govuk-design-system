@@ -29,7 +29,10 @@ async function goTo(page, path) {
  * @returns {Promise<string | null>} Attribute value
  */
 function getAttribute($element, attributeName) {
-  return $element.evaluate((el, name) => el.getAttribute(name), attributeName)
+  return $element.evaluate(
+    (element, name) => element.getAttribute(name),
+    attributeName
+  )
 }
 
 /**

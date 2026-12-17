@@ -40,7 +40,7 @@ export function getFilesFromDiff(glob, status) {
  * - if that sibling is also in the list of changed files or not
  *
  * @param {Array} files - List of files from the diff
- * @param {string} parentDir - Directory of the current action which we use to check
+ * @param {string} parentDirectory - Directory of the current action which we use to check
  *   if sibling files exist
  * @param {string} child - file we're checking for
  * @param {string} sibling - sibling we're checking exists against the child file
@@ -48,21 +48,21 @@ export function getFilesFromDiff(glob, status) {
  */
 export function getFilesWithUnchangedSiblings(
   files,
-  parentDir,
+  parentDirectory,
   child,
   sibling
 ) {
   const childFiles = files.filter((file) => {
     // Get the current file's directory without the file itself
-    const dir = file.split('/')
-    dir.pop()
+    const directory = file.split('/')
+    directory.pop()
 
     // Get the path to the sibling
-    const siblingPath = `${dir.join('/')}/${sibling}`
+    const siblingPath = `${directory.join('/')}/${sibling}`
 
     return (
       file.endsWith(child) &&
-      existsSync(`${parentDir}/${siblingPath}`) &&
+      existsSync(`${parentDirectory}/${siblingPath}`) &&
       !files.find((subfile) => subfile === siblingPath)
     )
   })
