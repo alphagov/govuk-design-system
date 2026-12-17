@@ -75,7 +75,18 @@ export default defineConfig([
       // currently on v80.0.0, via eslint-config-xo v8.0.0. This can be removed
       // once eslint-config-xo upgrades to include
       // eslint-plugin-unicorn =< v81.0.2
-      'unicorn/filename-case': ['error', { ignore: ['__tests__'] }]
+      'unicorn/filename-case': ['error', { ignore: ['__tests__'] }],
+
+      'unicorn/name-replacements': [
+        'error',
+        {
+          replacements: {
+            application: {
+              app: false
+            }
+          }
+        }
+      ]
     }
   },
   {
@@ -381,7 +392,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/name-replacements': 'off',
       'unicorn/no-anonymous-default-export': 'off',
       'unicorn/no-array-callback-reference': 'off',
       'unicorn/no-array-reduce': 'off',

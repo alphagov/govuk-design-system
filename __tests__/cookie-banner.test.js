@@ -16,7 +16,7 @@ describe('Cookie banner', () => {
   let $confirmationReject
 
   // Default cookie
-  const cookieParam = {
+  const cookieParameter = {
     name: 'design_system_cookies_policy',
     value: JSON.stringify({ analytics: true, version: 2 }),
     url: `http://localhost:${ports.preview}`
@@ -43,8 +43,8 @@ describe('Cookie banner', () => {
 
   beforeEach(async () => {
     await page.deleteCookie({
-      name: cookieParam.name,
-      url: cookieParam.url
+      name: cookieParameter.name,
+      url: cookieParameter.url
     })
 
     await page.setJavaScriptEnabled(true)
@@ -64,7 +64,7 @@ describe('Cookie banner', () => {
   })
 
   it('is hidden on the cookies page', async () => {
-    await page.setCookie(cookieParam)
+    await page.setCookie(cookieParameter)
 
     await goTo(page, '/cookies/')
     await setup(page)
@@ -91,7 +91,7 @@ describe('Cookie banner', () => {
 
     it('is visible if the consent cookie version is outdated', async () => {
       const value = JSON.stringify({ analytics: true, version: 0 })
-      await page.setCookie({ ...cookieParam, value })
+      await page.setCookie({ ...cookieParameter, value })
 
       // Reload page again
       await page.reload()
@@ -102,7 +102,7 @@ describe('Cookie banner', () => {
 
     it('is hidden if the consent cookie version is valid', async () => {
       const value = JSON.stringify({ analytics: false, version: 2 })
-      await page.setCookie({ ...cookieParam, value })
+      await page.setCookie({ ...cookieParameter, value })
 
       // Reload page again
       await page.reload()
@@ -120,8 +120,8 @@ describe('Cookie banner', () => {
       await expect(page.cookies()).resolves.toEqual(
         expect.arrayContaining([
           expect.objectContaining({
-            name: cookieParam.name,
-            value: cookieParam.value
+            name: cookieParameter.name,
+            value: cookieParameter.value
           })
         ])
       )
@@ -165,7 +165,7 @@ describe('Cookie banner', () => {
       await expect(page.cookies()).resolves.toEqual(
         expect.arrayContaining([
           expect.objectContaining({
-            name: cookieParam.name,
+            name: cookieParameter.name,
             value: expectedCookieValue
           })
         ])

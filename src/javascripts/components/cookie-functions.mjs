@@ -82,11 +82,11 @@ export function handleCookie(name, value, options) {
  */
 export function getConsentCookie() {
   const consentCookie = getCookie(CONSENT_COOKIE_NAME)
-  let consentCookieObj
+  let consentCookieObject
 
   if (consentCookie) {
     try {
-      consentCookieObj = JSON.parse(consentCookie)
+      consentCookieObject = JSON.parse(consentCookie)
     } catch {
       return null
     }
@@ -94,7 +94,7 @@ export function getConsentCookie() {
     return null
   }
 
-  return consentCookieObj
+  return consentCookieObject
 }
 
 /**

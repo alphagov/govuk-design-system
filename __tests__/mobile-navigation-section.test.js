@@ -42,10 +42,10 @@ describe('MobileNavigationSection', () => {
 
         const labelSets = await Promise.all(
           $serviceNavigationItems.map(($serviceNavigationItem) =>
-            $serviceNavigationItem.evaluate((el) => {
+            $serviceNavigationItem.evaluate((element) => {
               return [
-                el.querySelector('a').textContent,
-                el.querySelector('button')?.textContent
+                element.querySelector('a').textContent,
+                element.querySelector('button')?.textContent
               ]
             })
           )
@@ -111,12 +111,12 @@ describe('MobileNavigationSection', () => {
 
         const attributeSets = await Promise.all(
           $serviceNavigationItems.map(($serviceNavigationItem) =>
-            $serviceNavigationItem.evaluate((el) => [
-              el
+            $serviceNavigationItem.evaluate((element) => [
+              element
                 .querySelector('.govuk-service-navigation__link')
                 .getAttribute('hidden'),
-              el.querySelector('button').getAttribute('hidden'),
-              el.querySelector('ul').getAttribute('hidden')
+              element.querySelector('button').getAttribute('hidden'),
+              element.querySelector('ul').getAttribute('hidden')
             ])
           )
         )
@@ -146,12 +146,12 @@ describe('MobileNavigationSection', () => {
 
         const attributeSets = await Promise.all(
           $serviceNavigationItems.map(($serviceNavigationItem) =>
-            $serviceNavigationItem.evaluate((el) => [
-              el
+            $serviceNavigationItem.evaluate((element) => [
+              element
                 .querySelector('.govuk-service-navigation__link')
                 .getAttribute('hidden'),
-              el.querySelector('button').getAttribute('hidden'),
-              el.querySelector('ul').getAttribute('hidden')
+              element.querySelector('button').getAttribute('hidden'),
+              element.querySelector('ul').getAttribute('hidden')
             ])
           )
         )
@@ -173,12 +173,12 @@ describe('MobileNavigationSection', () => {
 
         const hiddenAttributeSets = await Promise.all(
           $serviceNavigationItems.map(($serviceNavigationItem) =>
-            $serviceNavigationItem.evaluate((el) => [
-              el
+            $serviceNavigationItem.evaluate((element) => [
+              element
                 .querySelector('.govuk-service-navigation__link')
                 .getAttribute('hidden'),
-              el.querySelector('button').getAttribute('hidden'),
-              el.querySelector('ul').getAttribute('hidden')
+              element.querySelector('button').getAttribute('hidden'),
+              element.querySelector('ul').getAttribute('hidden')
             ])
           )
         )
