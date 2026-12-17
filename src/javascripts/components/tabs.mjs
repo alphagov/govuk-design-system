@@ -10,7 +10,7 @@ import { Component } from 'govuk-frontend'
  * - desktop tabs - the controls to show, hide or switch panels on tablet/desktop
  * - panels - the content that is shown/hidden/switched; same across all breakpoints
  */
-class AppTabs extends Component {
+export default class AppTabs extends Component {
   static moduleName = 'app-tabs'
 
   /**
@@ -36,7 +36,7 @@ class AppTabs extends Component {
     this.resetTabs()
 
     // Show the first panel already open if the `open` attribute is present
-    if (this.$root.hasAttribute('data-open')) {
+    if (this.$root.dataset.open) {
       this.openPanel(this.$panels[0].id)
     }
   }
@@ -89,7 +89,7 @@ class AppTabs extends Component {
       // ...construct a button equivalent of each anchor...
       const $button = document.createElement('button')
       $button.setAttribute('aria-controls', $tab.getAttribute('aria-controls'))
-      $button.setAttribute('data-track', $tab.getAttribute('data-track'))
+      $button.dataset.track = $tab.dataset.track
       $button.classList.add('app-tabs__heading-button')
       $button.innerHTML = $tab.innerHTML
       // ...bind controls...
@@ -226,5 +226,3 @@ class AppTabs extends Component {
     return document.getElementById(panelId)
   }
 }
-
-export default AppTabs

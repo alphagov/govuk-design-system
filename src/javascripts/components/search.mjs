@@ -36,7 +36,7 @@ const debounceTimeToWait = () => {
 /**
  * Website search
  */
-class Search extends Component {
+export default class Search extends Component {
   static moduleName = 'app-search'
 
   /**
@@ -72,7 +72,7 @@ class Search extends Component {
       clearTimeout(inputDebounceTimer)
     })
 
-    const searchIndexUrl = this.$root.getAttribute('data-search-index')
+    const searchIndexUrl = this.$root.dataset.searchIndex
     this.fetchSearchIndex(searchIndexUrl, () => {
       this.renderResults()
     })
@@ -244,8 +244,6 @@ class Search extends Component {
     }
   }
 }
-
-export default Search
 
 /**
  * @typedef SearchResult

@@ -68,7 +68,14 @@ export default defineConfig([
             'case_insensitive'
           ]
         }
-      ]
+      ],
+      // Ignore linting '__tests__' as this rule doesn't respect trailing
+      // underscored directories like this.
+      // This is resolved in eslint-plugin-unicorn v81.0.2. However we're
+      // currently on v80.0.0, via eslint-config-xo v8.0.0. This can be removed
+      // once eslint-config-xo upgrades to include
+      // eslint-plugin-unicorn =< v81.0.2
+      'unicorn/filename-case': ['error', { ignore: ['__tests__'] }]
     }
   },
   {
@@ -176,6 +183,20 @@ export default defineConfig([
         {
           markers: ['#']
         }
+      ],
+
+      // Use `unicorn/import-style` but allow named imports from `node:path`.
+      // This is an opinion that unicorn has specifically about `node:path` on
+      // the basis that "it is good to use default import as they have similar
+      // functions, all likely to be utilised". We tend to use specific named
+      // imports across the codebase vs the whole suite of `node:path`, plus
+      // we use the variable name "path" in several places. Unpicking this is
+      // a lot of effort for very little benefit.
+      'unicorn/import-style': [
+        'error',
+        {
+          styles: { path: { named: true } }
+        }
       ]
     },
     settings: {
@@ -280,7 +301,10 @@ export default defineConfig([
       // Require the 'u' flag for managing unicode regexp inputs instead of the
       // 'v' flag, which this rule prefers by default, as 'v' is only available
       // from ES2025 onwards
-      'require-unicode-regexp': ['error', { requireFlag: 'u' }]
+      'require-unicode-regexp': ['error', { requireFlag: 'u' }],
+
+      // Logical assignment operators don't meet our browser support
+      'unicorn/logical-assignment-operators': 'off'
     }
   },
   {
@@ -357,16 +381,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/better-dom-traversing': 'off',
-      'unicorn/class-reference-in-static-methods': 'off',
-      'unicorn/consistent-boolean-name': 'off',
-      'unicorn/consistent-class-member-order': 'off',
-      'unicorn/default-export-style': 'off',
-      'unicorn/dom-node-dataset': 'off',
-      'unicorn/filename-case': 'off',
-      'unicorn/import-style': 'off',
-      'unicorn/logical-assignment-operators': 'off',
-      'unicorn/max-nested-calls': 'off',
       'unicorn/name-replacements': 'off',
       'unicorn/no-anonymous-default-export': 'off',
       'unicorn/no-array-callback-reference': 'off',

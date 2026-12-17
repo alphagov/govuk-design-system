@@ -10,7 +10,7 @@ class MobileNavigationSection extends Component {
    * Check if --govuk-breakpoint-tablet is available
    */
   static checkSupport() {
-    Component.checkSupport()
+    super.checkSupport()
 
     if (
       !getComputedStyle(document.documentElement).getPropertyValue(
@@ -20,26 +20,6 @@ class MobileNavigationSection extends Component {
       throw new Error(
         'GOV.UK Frontend tablet breakpoint custom property is not available'
       )
-    }
-  }
-
-  /**
-   * @returns {boolean} Whether the section is expanded
-   */
-  get expanded() {
-    return this.$button.getAttribute('aria-expanded') === 'true'
-  }
-
-  /**
-   * @param {boolean} value - Whether the section is expanded
-   */
-  set expanded(value) {
-    this.$button.setAttribute('aria-expanded', `${value}`)
-
-    if (value) {
-      this.$subnav.removeAttribute('hidden')
-    } else {
-      this.$subnav.setAttribute('hidden', '')
     }
   }
 
@@ -85,6 +65,26 @@ class MobileNavigationSection extends Component {
   }
 
   /**
+   * @returns {boolean} Whether the section is expanded
+   */
+  get expanded() {
+    return this.$button.getAttribute('aria-expanded') === 'true'
+  }
+
+  /**
+   * @param {boolean} value - Whether the section is expanded
+   */
+  set expanded(value) {
+    this.$button.setAttribute('aria-expanded', `${value}`)
+
+    if (value) {
+      this.$subnav.removeAttribute('hidden')
+    } else {
+      this.$subnav.setAttribute('hidden', '')
+    }
+  }
+
+  /**
    * Creates the button that will toggle the sub navigation
    *
    * @returns {HTMLButtonElement} The button that toggles the sub navigation
@@ -110,7 +110,7 @@ class MobileNavigationSection extends Component {
    */
   createSubNav() {
     const $template = this.$root.querySelector('template')
-    return $template.content.cloneNode(true).children[0]
+    return $template.content.cloneNode(true).firstElementChild
   }
 
   /**

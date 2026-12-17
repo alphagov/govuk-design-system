@@ -5,7 +5,7 @@ import { getConsentCookie, setConsentCookie } from './cookie-functions.mjs'
 /**
  * Website cookies page
  */
-class CookiesPage extends Component {
+export default class CookiesPage extends Component {
   static moduleName = 'app-cookies-page'
 
   /**
@@ -100,13 +100,13 @@ class CookiesPage extends Component {
    */
   showUserPreference($cookieFormFieldset, preferences) {
     const cookieType = this.getCookieType($cookieFormFieldset)
-    let preference = false
+    let hasPreference = false
 
     if (cookieType && preferences && preferences[cookieType] !== undefined) {
-      preference = preferences[cookieType]
+      hasPreference = preferences[cookieType]
     }
 
-    const radioValue = preference ? 'yes' : 'no'
+    const radioValue = hasPreference ? 'yes' : 'no'
 
     /** @satisfies {HTMLInputElement | null} */
     const $radio = $cookieFormFieldset.querySelector(
@@ -149,8 +149,6 @@ class CookiesPage extends Component {
    * @returns {string | null} Cookie type
    */
   getCookieType($cookieFormFieldset) {
-    return $cookieFormFieldset.getAttribute('data-cookie-type')
+    return $cookieFormFieldset.dataset.cookieType
   }
 }
-
-export default CookiesPage

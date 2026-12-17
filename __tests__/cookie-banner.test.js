@@ -121,10 +121,7 @@ describe('Cookie banner', () => {
         expect.arrayContaining([
           expect.objectContaining({
             name: cookieParam.name,
-            value: JSON.stringify({
-              analytics: true,
-              version: 2
-            })
+            value: cookieParam.value
           })
         ])
       )
@@ -157,6 +154,11 @@ describe('Cookie banner', () => {
 
   describe('reject button', () => {
     it('sets the consent cookie', async () => {
+      const expectedCookieValue = JSON.stringify({
+        analytics: false,
+        version: 2
+      })
+
       await expect(page.cookies()).resolves.toEqual([])
       await $buttonReject.click()
 
@@ -164,10 +166,7 @@ describe('Cookie banner', () => {
         expect.arrayContaining([
           expect.objectContaining({
             name: cookieParam.name,
-            value: JSON.stringify({
-              analytics: false,
-              version: 2
-            })
+            value: expectedCookieValue
           })
         ])
       )

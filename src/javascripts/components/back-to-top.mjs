@@ -3,7 +3,7 @@ import { Component } from 'govuk-frontend'
 /**
  * Website back to top link
  */
-class BackToTop extends Component {
+export default class BackToTop extends Component {
   static moduleName = 'app-back-to-top'
 
   /**
@@ -27,8 +27,8 @@ class BackToTop extends Component {
       return
     }
 
-    let footerIsIntersecting = false
-    let subNavIsIntersecting = false
+    let isFooterIntersecting = false
+    let isSubNavIntersecting = false
     let subNavIntersectionRatio = 0
 
     const observer = new window.IntersectionObserver((entries) => {
@@ -38,25 +38,25 @@ class BackToTop extends Component {
 
       // If there is an entry this means the element has changed so lets check if it's intersecting.
       if (footerEntry) {
-        footerIsIntersecting = footerEntry.isIntersecting
+        isFooterIntersecting = footerEntry.isIntersecting
       }
 
       if (subNavEntry) {
-        subNavIsIntersecting = subNavEntry.isIntersecting
+        isSubNavIntersecting = subNavEntry.isIntersecting
         subNavIntersectionRatio = subNavEntry.intersectionRatio
       }
 
       // If the subnav or the footer not visible then fix the back to top link to follow the user
       this.$root.classList.toggle(
         'app-back-to-top--fixed',
-        !(subNavIsIntersecting || footerIsIntersecting)
+        !(isSubNavIntersecting || isFooterIntersecting)
       )
 
       // If the subnav is visible but you can see it all at once, then a back to top link is likely not as useful.
       // We hide the link but make it focusable for screen readers users who might still find it useful.
       this.$root.classList.toggle(
         'app-back-to-top--hidden',
-        subNavIsIntersecting && subNavIntersectionRatio === 1
+        isSubNavIntersecting && subNavIntersectionRatio === 1
       )
     })
 
@@ -64,5 +64,3 @@ class BackToTop extends Component {
     observer.observe($subNav)
   }
 }
-
-export default BackToTop

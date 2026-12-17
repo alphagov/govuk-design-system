@@ -12,14 +12,24 @@ const cookieConfirmationRejectSelector = '.js-cookie-banner-confirmation-reject'
 /**
  * Website cookie banner
  */
-class CookieBanner extends ConfigurableComponent {
+export default class CookieBanner extends ConfigurableComponent {
+  static moduleName = 'govuk-cookie-banner'
+  static defaults = {
+    cookieCategory: 'analytics'
+  }
+  static schema = {
+    properties: {
+      cookieCategory: { type: 'string' }
+    }
+  }
+
   /**
    * Check support of CookieBanner
    */
   static checkSupport() {
     super.checkSupport()
 
-    if (CookieBanner.onCookiesPage()) {
+    if (this.onCookiesPage()) {
       throw new Error('Cancelled initialisation as on cookie page')
     }
   }
@@ -32,8 +42,6 @@ class CookieBanner extends ConfigurableComponent {
   static onCookiesPage() {
     return window.location.pathname === '/cookies/'
   }
-
-  static moduleName = 'govuk-cookie-banner'
 
   /**
    * @param {Element} $module - HTML element
@@ -146,15 +154,6 @@ class CookieBanner extends ConfigurableComponent {
 
     confirmationMessage.focus()
   }
-
-  static defaults = {
-    cookieCategory: 'analytics'
-  }
-  static schema = {
-    properties: {
-      cookieCategory: { type: 'string' }
-    }
-  }
 }
 
 /**
@@ -163,5 +162,3 @@ class CookieBanner extends ConfigurableComponent {
  * @typedef {object} CookieBannerConfig
  * @property {string} [cookieCategory] - category of cookie that the user is accepting/declining
  */
-
-export default CookieBanner

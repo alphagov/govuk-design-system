@@ -4,14 +4,14 @@ import { Component } from 'govuk-frontend'
 /**
  * Copy button for code examples
  */
-class Copy extends Component {
+export default class Copy extends Component {
   static moduleName = 'app-copy'
 
   /**
    * Check if ClipboardJS is supported
    */
   static checkSupport() {
-    Component.checkSupport()
+    super.isSupported()
 
     if (!ClipboardJS.isSupported()) {
       throw new Error('ClipboardJS not supported in this browser')
@@ -80,5 +80,3 @@ class Copy extends Component {
     }, timeout)
   }
 }
-
-export default Copy

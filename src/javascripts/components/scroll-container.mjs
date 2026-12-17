@@ -13,26 +13,18 @@ const scrollContainerResizeObserver = new window.ResizeObserver((entries) => {
 /**
  *
  */
-class ScrollContainer extends Component {
+export default class ScrollContainer extends Component {
   static moduleName = 'app-scroll-container'
 
   /**
    * Checks if ResizeObserver supported
    */
   static isSupported() {
-    Component.checkSupport()
+    super.checkSupport()
 
     if (!('ResizeObserver' in window)) {
       throw new Error('Browser does not support ResizeObserver')
     }
-  }
-
-  /**
-   * @param {Element} $module - HTML element
-   */
-  constructor($module) {
-    super($module)
-    scrollContainerResizeObserver.observe(this.$root)
   }
 
   /**
@@ -50,6 +42,12 @@ class ScrollContainer extends Component {
       $element.scrollWidth > $element.clientWidth
     )
   }
-}
 
-export default ScrollContainer
+  /**
+   * @param {Element} $module - HTML element
+   */
+  constructor($module) {
+    super($module)
+    scrollContainerResizeObserver.observe(this.$root)
+  }
+}
