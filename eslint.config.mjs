@@ -320,7 +320,10 @@ export default defineConfig([
       'require-unicode-regexp': ['error', { requireFlag: 'u' }],
 
       // Logical assignment operators don't meet our browser support
-      'unicorn/logical-assignment-operators': 'off'
+      'unicorn/logical-assignment-operators': 'off',
+
+      // The cookie store API doesn't meet our browser support
+      'unicorn/no-document-cookie': 'off'
     }
   },
   {
@@ -398,7 +401,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/no-document-cookie': 'off',
       'unicorn/no-duplicate-loops': 'off',
       'unicorn/no-for-each': 'off',
       'unicorn/no-global-object-property-assignment': 'off',
