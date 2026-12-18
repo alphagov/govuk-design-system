@@ -39,40 +39,6 @@ const DEFAULT_COOKIE_CONSENT = {
 }
 
 /**
- * Set, get, and delete cookies.
- *
- *   Setting a cookie:
- *   handleCookie('hobnob', 'tasty', { days: 30 })
- *
- *   Reading a cookie:
- *   handleCookie('hobnob')
- *
- *   Deleting a cookie:
- *   handleCookie('hobnob', null)
- *
- * @param {string} name - Cookie name
- * @param {string | false | null} [value] - Cookie value
- * @param {{ days?: number }} [options] - Cookie options
- * @returns {string | null | undefined} - Returns value when setting or deleting
- */
-export function handleCookie(name, value, options) {
-  if (value !== undefined) {
-    if (value === false || value === null) {
-      deleteCookie(name)
-    } else {
-      // Default expiry date of 30 days
-      if (options === undefined) {
-        options = { days: 30 }
-      }
-
-      setCookie(name, value, options)
-    }
-  } else {
-    return getCookie(name)
-  }
-}
-
-/**
  * Get cookie by name
  *
  * @param {string} name - Cookie name
