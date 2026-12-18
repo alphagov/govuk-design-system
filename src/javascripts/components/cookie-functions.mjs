@@ -39,36 +39,69 @@ const DEFAULT_COOKIE_CONSENT = {
 }
 
 /**
- * Set, get, and delete cookies.
- *
- *   Setting a cookie:
- *   handleCookie('hobnob', 'tasty', { days: 30 })
- *
- *   Reading a cookie:
- *   handleCookie('hobnob')
- *
- *   Deleting a cookie:
- *   handleCookie('hobnob', null)
+ * Get cookie by name
  *
  * @param {string} name - Cookie name
- * @param {string | false | null} [value] - Cookie value
- * @param {{ days?: number }} [options] - Cookie options
- * @returns {string | null | undefined} - Returns value when setting or deleting
+ * @returns {string | null} Cookie value
  */
-export function handleCookie(name, value, options) {
-  if (value !== undefined) {
-    if (value === false || value === null) {
-      deleteCookie(name)
-    } else {
-      // Default expiry date of 30 days
-      if (options === undefined) {
-        options = { days: 30 }
-      }
-
-      setCookie(name, value, options)
+export function getCookie(name) {
+  const nameEQ = `${name}=`
+  const cookies = document.cookie.split(';')
+  for (let cookie of cookies) {
+    while (cookie.charAt(0) === ' ') {
+      cookie = cookie.substring(1, cookie.length)
     }
-  } else {
-    return getCookie(name)
+
+    if (cookie.indexOf(nameEQ) === 0) {
+      return decodeURIComponent(cookie.substring(nameEQ.length))
+    }
+  }
+
+  return null
+}
+
+/**
+ * Set cookie by name, value and options
+ *
+ * @param {string} name - Cookie name
+ * @param {string} value - Cookie value
+ * @param {{ days?: number }} [options] - Cookie options
+ */
+export function setCookie(name, value, options) {
+  if (userAllowsCookie(name)) {
+    if (options === undefined) {
+      options = { days: 30 }
+    }
+
+    let cookieString = `${name}=${value}; path=/`
+    if (options.days) {
+      const date = new Date()
+      date.setTime(date.getTime() + options.days * 24 * 60 * 60 * 1000)
+      cookieString = `${cookieString}; expires=${date.toUTCString()}`
+    }
+
+    if (document.location.protocol === 'https:') {
+      cookieString = `${cookieString}; Secure`
+    }
+
+    document.cookie = cookieString
+  }
+}
+
+/**
+ * Delete cookie by name
+ *
+ * @param {string} name - Cookie name
+ */
+export function deleteCookie(name) {
+  if (getCookie(name)) {
+    // Cookies need to be deleted in the same level of specificity in which they were set
+    // If a cookie was set with a specified domain, it needs to be specified when deleted
+    // If a cookie wasn't set with the domain attribute, it shouldn't be there when deleted
+    // You can't tell if a cookie was set with a domain attribute or not, so try both options
+    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`
+    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=${window.location.hostname};path=/`
+    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=.${window.location.hostname};path=/`
   }
 }
 
@@ -191,7 +224,7 @@ export function resetCookies() {
 
       cookiesInCategory.forEach((cookie) => {
         // Delete cookie
-        handleCookie(cookie, null)
+        deleteCookie(cookie)
       })
     }
   }
@@ -211,7 +244,7 @@ export function removeUACookies() {
     '_gat_UA-26179049-17',
     '_gat_UA-116229859-1'
   ]) {
-    handleCookie(UACookie, null)
+    deleteCookie(UACookie)
   }
 }
 
@@ -267,73 +300,6 @@ function userAllowsCookie(cookieName) {
 
   // Deny the cookie if it is not known to us
   return false
-}
-
-/**
- * Get cookie by name
- *
- * @param {string} name - Cookie name
- * @returns {string | null} Cookie value
- */
-function getCookie(name) {
-  const nameEQ = `${name}=`
-  const cookies = document.cookie.split(';')
-  for (let cookie of cookies) {
-    while (cookie.charAt(0) === ' ') {
-      cookie = cookie.substring(1, cookie.length)
-    }
-
-    if (cookie.indexOf(nameEQ) === 0) {
-      return decodeURIComponent(cookie.substring(nameEQ.length))
-    }
-  }
-
-  return null
-}
-
-/**
- * Set cookie by name, value and options
- *
- * @param {string} name - Cookie name
- * @param {string} value - Cookie value
- * @param {{ days?: number }} [options] - Cookie options
- */
-function setCookie(name, value, options) {
-  if (userAllowsCookie(name)) {
-    if (options === undefined) {
-      options = {}
-    }
-
-    let cookieString = `${name}=${value}; path=/`
-    if (options.days) {
-      const date = new Date()
-      date.setTime(date.getTime() + options.days * 24 * 60 * 60 * 1000)
-      cookieString = `${cookieString}; expires=${date.toUTCString()}`
-    }
-
-    if (document.location.protocol === 'https:') {
-      cookieString = `${cookieString}; Secure`
-    }
-
-    document.cookie = cookieString
-  }
-}
-
-/**
- * Delete cookie by name
- *
- * @param {string} name - Cookie name
- */
-function deleteCookie(name) {
-  if (handleCookie(name)) {
-    // Cookies need to be deleted in the same level of specificity in which they were set
-    // If a cookie was set with a specified domain, it needs to be specified when deleted
-    // If a cookie wasn't set with the domain attribute, it shouldn't be there when deleted
-    // You can't tell if a cookie was set with a domain attribute or not, so try both options
-    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`
-    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=${window.location.hostname};path=/`
-    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=.${window.location.hostname};path=/`
-  }
 }
 
 /**
