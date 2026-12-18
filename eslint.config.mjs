@@ -401,7 +401,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/no-duplicate-loops': 'off',
       'unicorn/no-for-each': 'off',
       'unicorn/no-global-object-property-assignment': 'off',
       'unicorn/no-negated-condition': 'off',
