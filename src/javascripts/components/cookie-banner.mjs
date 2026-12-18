@@ -99,9 +99,9 @@ export default class CookieBanner extends ConfigurableComponent {
     this.$acceptButton.addEventListener('click', () => this.acceptCookies())
     this.$rejectButton.addEventListener('click', () => this.rejectCookies())
 
-    this.$rootHideButtons.forEach(($cookieBannerHideButton) => {
+    for (const $cookieBannerHideButton of this.$rootHideButtons) {
       $cookieBannerHideButton.addEventListener('click', () => this.hideBanner())
-    })
+    }
   }
 
   /**

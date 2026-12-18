@@ -27,9 +27,9 @@ export default class AppTabs extends Component {
     this.enhanceMobileTabs()
 
     // Add bindings to desktop tabs
-    this.$desktopTabs.forEach(($tab) => {
+    for (const $tab of this.$desktopTabs) {
       $tab.addEventListener('click', (event) => this.onClick(event))
-    })
+    }
 
     // Reset all tabs and panels to closed state
     // We also add all our default ARIA goodness here
@@ -86,7 +86,7 @@ export default class AppTabs extends Component {
    */
   enhanceMobileTabs() {
     // Loop through mobile tabs...
-    this.$mobileTabs.forEach(($tab) => {
+    for (const $tab of this.$mobileTabs) {
       // ...construct a button equivalent of each anchor...
       const $button = document.createElement('button')
       $button.setAttribute('aria-controls', $tab.getAttribute('aria-controls'))
@@ -98,7 +98,7 @@ export default class AppTabs extends Component {
       // ...and replace the anchor with the button
       $tab.parentElement.appendChild($button)
       $tab.remove()
-    })
+    }
 
     // Replace the value of $mobileTabs with the new buttons
     this.$mobileTabs = this.$root.querySelectorAll('.js-tabs__heading button')
@@ -108,12 +108,12 @@ export default class AppTabs extends Component {
    * Reset tabs and panels to closed state
    */
   resetTabs() {
-    this.$panels.forEach(($panel) => {
+    for (const $panel of this.$panels) {
       // We don't want to hide the panel if there are no tabs present to show it
       if (!$panel.classList.contains('js-tabs__container--no-tabs')) {
         this.closePanel($panel.id)
       }
-    })
+    }
   }
 
   /**
@@ -194,11 +194,13 @@ export default class AppTabs extends Component {
    */
   getMobileTab(panelId) {
     let result = null
-    this.$mobileTabs.forEach(($tab) => {
+
+    for (const $tab of this.$mobileTabs) {
       if ($tab.getAttribute('aria-controls') === panelId) {
         result = $tab
       }
-    })
+    }
+
     return result
   }
 

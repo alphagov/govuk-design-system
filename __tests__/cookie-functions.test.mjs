@@ -20,12 +20,11 @@ describe('Cookie settings', () => {
 
   afterEach(() => {
     // Delete test cookies
-    const cookies = document.cookie.split(';')
-    cookies.forEach((cookie) => {
+    for (const cookie of document.cookie.split(';')) {
       const name = cookie.split('=', 1)[0]
       document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`
       document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=${location.hostname};path=/`
-    })
+    }
   })
 
   describe('Reading a cookie', () => {

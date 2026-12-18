@@ -217,13 +217,10 @@ export function resetCookies() {
       !cookieValue &&
       Object.prototype.hasOwnProperty.call(COOKIE_CATEGORIES, cookieType)
     ) {
-      // Fetch the cookies in that category
-      const cookiesInCategory = COOKIE_CATEGORIES[cookieType]
-
-      cookiesInCategory.forEach((cookie) => {
-        // Delete cookie
+      // Fetch the cookies in that category and delete cookie
+      for (const cookie of COOKIE_CATEGORIES[cookieType]) {
         deleteCookie(cookie)
-      })
+      }
     }
   }
 }
