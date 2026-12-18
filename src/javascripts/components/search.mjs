@@ -30,7 +30,7 @@ const debounceTimeToWait = () => {
   // our tests do not run very slowly.
   // @ts-expect-error Property does not exist on window
   const timeout = window.__SITE_SEARCH_TRACKING_TIMEOUT
-  return timeout !== undefined ? timeout : 2000 // Milliseconds
+  return timeout === undefined ? 2000 : timeout // Milliseconds
 }
 
 /**
