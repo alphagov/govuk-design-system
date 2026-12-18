@@ -77,6 +77,7 @@ export default defineConfig([
       // eslint-plugin-unicorn =< v81.0.2
       'unicorn/filename-case': ['error', { ignore: ['__tests__'] }],
 
+      // Allow for 'application' in filenames
       'unicorn/name-replacements': [
         'error',
         {
@@ -86,7 +87,11 @@ export default defineConfig([
             }
           }
         }
-      ]
+      ],
+
+      // Allow for asterisk prefixes in line with how most IDE's tend to
+      // auto-generate JSDoc comment blocks
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off'
     }
   },
   {
@@ -393,7 +398,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
       'unicorn/no-computed-property-existence-check': 'off',
       'unicorn/no-declarations-before-early-exit': 'off',
       'unicorn/no-document-cookie': 'off',
