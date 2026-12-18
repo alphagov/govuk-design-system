@@ -12,9 +12,6 @@ export default class BackToTop extends Component {
   constructor($module) {
     super($module)
 
-    const $footer = document.querySelector('.app-footer')
-    const $subNav = document.querySelector('.app-subnav')
-
     // Check if we can use Intersection Observers
     if (!('IntersectionObserver' in window)) {
       // If there's no support fallback to regular behaviour
@@ -22,6 +19,9 @@ export default class BackToTop extends Component {
       this.$root.classList.remove('app-back-to-top--hidden')
       return
     }
+
+    const $footer = document.querySelector('.app-footer')
+    const $subNav = document.querySelector('.app-subnav')
 
     if (!$footer || !$subNav) {
       return

@@ -30,7 +30,11 @@ describe('Component page', () => {
       await page.reload()
       await setup(page)
 
-      for await (const isTabVisible of $tabsContainers.map(isVisible)) {
+      const visibleTabs = await Promise.all(
+        $tabsContainers.map(($tabsContainer) => isVisible($tabsContainer))
+      )
+
+      for await (const isTabVisible of visibleTabs) {
         expect(isTabVisible).toBe(true)
       }
     })

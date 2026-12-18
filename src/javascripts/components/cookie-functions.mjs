@@ -165,8 +165,10 @@ export function resetCookies() {
       continue
     }
 
+    const cookieValue = options[cookieType]
+
     // Initialise analytics if allowed
-    if (cookieType === 'analytics' && options[cookieType]) {
+    if (cookieType === 'analytics' && cookieValue) {
       // Enable GA if allowed
       window[`ga-disable-G-${TRACKING_PREVIEW_ID}`] = false
       window[`ga-disable-G-${TRACKING_LIVE_ID}`] = false
@@ -180,7 +182,10 @@ export function resetCookies() {
       window[`ga-disable-G-${TRACKING_LIVE_ID}`] = true
     }
 
-    if (!options[cookieType] && cookieType in COOKIE_CATEGORIES) {
+    if (
+      !cookieValue &&
+      Object.prototype.hasOwnProperty.call(COOKIE_CATEGORIES, cookieType)
+    ) {
       // Fetch the cookies in that category
       const cookiesInCategory = COOKIE_CATEGORIES[cookieType]
 

@@ -211,16 +211,10 @@ export default class Search extends Component {
         const aliases = result.aliases.split(', ')
 
         // Aliases containing words that start with the query
-        const matchedAliases = aliases.reduce((aliasesFiltered, alias) => {
-          const aliasWordsMatched = startsWithFilter(
-            alias.match(/\w+/gu) || [],
-            searchQuery
-          )
-
-          return aliasWordsMatched.length > 0
-            ? aliasesFiltered.concat([alias])
-            : aliasesFiltered
-        }, [])
+        const matchedAliases = aliases.filter(
+          (alias) =>
+            startsWithFilter(alias.match(/\w+/gu) || [], searchQuery).length > 0
+        )
 
         if (matchedAliases.length > 0) {
           const aliasesContainer = document.createElement('span')

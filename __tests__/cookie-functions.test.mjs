@@ -2,6 +2,12 @@
  * @jest-environment jsdom
  */
 
+/* eslint-disable unicorn/no-document-cookie --
+ * We can't support the cookie store API for client js as it doesn't fall within
+ * our browser support. Since the cookie functions js uses `document.cookie`
+ * and cookie strings, maintain that usage in tests for accurate coverage.
+ **/
+
 import * as Analytics from '../src/javascripts/components/analytics.mjs'
 import * as CookieHelpers from '../src/javascripts/components/cookie-functions.mjs'
 

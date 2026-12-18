@@ -77,6 +77,7 @@ export default defineConfig([
       // eslint-plugin-unicorn =< v81.0.2
       'unicorn/filename-case': ['error', { ignore: ['__tests__'] }],
 
+      // Allow for 'application' in filenames
       'unicorn/name-replacements': [
         'error',
         {
@@ -86,7 +87,11 @@ export default defineConfig([
             }
           }
         }
-      ]
+      ],
+
+      // Allow for asterisk prefixes in line with how most IDE's tend to
+      // auto-generate JSDoc comment blocks
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off'
     }
   },
   {
@@ -315,7 +320,10 @@ export default defineConfig([
       'require-unicode-regexp': ['error', { requireFlag: 'u' }],
 
       // Logical assignment operators don't meet our browser support
-      'unicorn/logical-assignment-operators': 'off'
+      'unicorn/logical-assignment-operators': 'off',
+
+      // The cookie store API doesn't meet our browser support
+      'unicorn/no-document-cookie': 'off'
     }
   },
   {
@@ -374,7 +382,8 @@ export default defineConfig([
       '**/fixtures/**/*.{cjs,js,mjs}'
     ],
     rules: {
-      'import-x/no-anonymous-default-export': 'off'
+      'import-x/no-anonymous-default-export': 'off',
+      'unicorn/no-anonymous-default-export': 'off'
     }
   },
   {
@@ -392,15 +401,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/no-anonymous-default-export': 'off',
-      'unicorn/no-array-callback-reference': 'off',
-      'unicorn/no-array-reduce': 'off',
-      'unicorn/no-array-sort': 'off',
-      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
-      'unicorn/no-computed-property-existence-check': 'off',
-      'unicorn/no-declarations-before-early-exit': 'off',
-      'unicorn/no-document-cookie': 'off',
-      'unicorn/no-duplicate-loops': 'off',
       'unicorn/no-for-each': 'off',
       'unicorn/no-global-object-property-assignment': 'off',
       'unicorn/no-negated-condition': 'off',

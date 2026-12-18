@@ -60,12 +60,13 @@ export default class AppTabs extends Component {
     }
 
     const $panel = this.getPanel(panelId)
-    const isTabAlreadyOpen =
-      $currentTab.getAttribute('aria-expanded') === 'true'
 
     if (!$panel) {
       throw new Error(`Invalid example ID given: ${panelId}`)
     }
+
+    const isTabAlreadyOpen =
+      $currentTab.getAttribute('aria-expanded') === 'true'
 
     // If the panel that's been called is already open, close it.
     // Otherwise, close all panels and open the one requested.
