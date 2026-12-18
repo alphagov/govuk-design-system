@@ -323,7 +323,12 @@ export default defineConfig([
       'unicorn/logical-assignment-operators': 'off',
 
       // The cookie store API doesn't meet our browser support
-      'unicorn/no-document-cookie': 'off'
+      'unicorn/no-document-cookie': 'off',
+
+      // A lot of our analytics have systems deeply tied to setting attributes
+      // on `window`. This needs deeper thought to consider how we untangle
+      // that in our analytics.
+      'unicorn/no-global-object-property-assignment': 'off'
     }
   },
   {
@@ -401,7 +406,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/no-global-object-property-assignment': 'off',
       'unicorn/no-negated-condition': 'off',
       'unicorn/no-null': 'off',
       'unicorn/no-unnecessary-parameters': 'off',

@@ -2,10 +2,14 @@
  * @jest-environment jsdom
  */
 
-/* eslint-disable unicorn/no-document-cookie --
+/* eslint-disable unicorn/no-document-cookie, unicorn/no-global-object-property-assignment --
  * We can't support the cookie store API for client js as it doesn't fall within
  * our browser support. Since the cookie functions js uses `document.cookie`
  * and cookie strings, maintain that usage in tests for accurate coverage.
+ *
+ * A lot of our analytics have systems deeply tied to setting attributes on
+ * `window`. This needs deeper thought to consider how we untangle that in our
+ * analytics.
  **/
 
 import * as Analytics from '../src/javascripts/components/analytics.mjs'

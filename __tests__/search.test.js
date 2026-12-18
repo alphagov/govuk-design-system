@@ -1,3 +1,9 @@
+/* eslint-disable unicorn/no-global-object-property-assignment --
+ * A lot of our analytics have systems deeply tied to setting attributes on
+ * `window`. This needs deeper thought to consider how we untangle that in our
+ * analytics.
+ **/
+
 const { goTo, getProperty, typeText } = require('./helpers/puppeteer.js')
 
 // Regex that can be used to match on fingerprinted search index files
