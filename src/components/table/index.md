@@ -75,9 +75,7 @@ If you cannot split your data, there are other ways to make large tables easier 
 
 You can adjust line breaks to allow text wrapping more often to stop columns getting too wide.
 
-To break up long words, use the `govuk-!-text-break-word` font override class along with the `<wbr>` HTML element.
-
-Also consider using CSS properties such as [`overflow-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap) or [`word-break`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/word-break).
+To break up long words in tables, use the `govuk-!-text-break-word` font override class along with the [`<wbr>` HTML element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/wbr).
 
 ### Show smaller text on smaller screens
 
@@ -91,6 +89,6 @@ You should not use this class on tables unless your table has a lot of data, bec
 
 Sometimes, you might need to show data that makes a table too wide to fit on one screen.
 
-You can place a wide table in a scrollable pane, allowing users to scroll horizontally to see more content.
+If you're using Nunjucks macro options, use the `scrollable` option to let users scroll horizontally and see more content.
 
-Shadows appear at the edges of the table to show when there's more content to see.
+Visual indicators appear at the edges of the table to show users when there's more content to see.
