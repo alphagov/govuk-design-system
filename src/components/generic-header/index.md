@@ -66,7 +66,7 @@ By default, the homepage link points to `/`, which is the top level of your serv
 
 ### Do not show navigation links in the Generic header component
 
-As with the GOV.UK header component, you should not use the Generic header component to show navigation links. Use the [Service navigation component](/components/service-navigation) instead to let users navigate to different parts of your service and find useful links and tools.
+As with the GOV.UK header component, you should not use the Generic header component to show navigation links. Use the [Service navigation component](/components/service-navigation/) instead to let users navigate to different parts of your service and find useful links and tools.
 
 ## Research on this component
 

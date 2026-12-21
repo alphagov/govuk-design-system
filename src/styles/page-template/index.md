@@ -285,13 +285,13 @@ Add other attributes than `class` to the container element. Add each attribute a
 {% call(options) nunjucksOptions("Add extra content at the start or end of the container") %}
 {%- call addNunjucksOption(options, 'containerStart', 'Block') -%}
 Add content after the opening `<div class=”govuk-width-container”>` element that limits the width of the page.
-For example: the [Back link component](/components/back-link), [Breadcrumbs component](/components/breadcrumbs).
+For example: the [Back link component](/components/back-link/), [Breadcrumbs component](/components/breadcrumbs/).
 {%- endcall %}
 
 {%- call addNunjucksOption(options, 'beforeContent', 'Block') -%}
 Deprecated - Use [`containerStart`](#containerstart-block) instead.
 Add content that needs to appear outside the `<main>` element.
-For example: the [Back link component](/components/back-link), [Breadcrumbs component](/components/breadcrumbs).
+For example: the [Back link component](/components/back-link/), [Breadcrumbs component](/components/breadcrumbs/).
 {%- endcall %}
 
 {%- call addNunjucksOption(options, 'containerEnd', 'Block') -%}

@@ -39,7 +39,7 @@ Together, the GOV.UK header and [Service navigation component](/components/servi
 
 This also assures users that they’re in the right place to use your service and to understand that GOV.UK functions as one website.
 
-For guidance on how to plan your header and navigation, see the [Help users navigate a service pattern](/patterns/navigate-a-service).
+For guidance on how to plan your header and navigation, see the [Help users navigate a service pattern](/patterns/navigate-a-service/).
 
 ### Default GOV.UK header
 
@@ -51,9 +51,9 @@ It should only show the GOV.UK logo and any GOV.UK-wide links and tools to help 
 
 ### Do not show service name or navigation links in the GOV.UK header
 
-You can no longer use the GOV.UK header to show service name or navigation links. Use the [Service navigation component](/components/service-navigation) instead.
+You can no longer use the GOV.UK header to show service name or navigation links. Use the [Service navigation component](/components/service-navigation/) instead.
 
-The [Help users navigate a service pattern](/patterns/navigate-a-service) shows how the GOV.UK header and Service navigation components work together to help users know they’re using your service and navigate around it.
+The [Help users navigate a service pattern](/patterns/navigate-a-service/) shows how the GOV.UK header and Service navigation components work together to help users know they’re using your service and navigate around it.
 
 ### GOV.UK header with One Login
 
