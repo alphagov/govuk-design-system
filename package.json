@@ -31,7 +31,7 @@
     "lint:scss:cli": "stylelint --cache --cache-location .cache/stylelint --cache-strategy content --color --max-warnings 0",
     "lint:types": "tsc --build tsconfig.json",
     "check-links": "linkinator build --skip \"^https?://(?!127\\.0\\.0\\.1:|localhost:)\" --recurse --redirects error --check-fragments --verbosity error",
-    "check-external-links": "linkinator build --skip \"github\\.com\" --recurse",
+    "check-external-links": "linkinator build --skip \"github\\.com\" --skip \"^https?://ukgovernmentdigital\\.slack\\.com[:/]\" --skip \"^https?://([\\w-]+\\.)*example\\.com[:/]\" --recurse",
     "prepare": "node -e \"try { (await import('husky')).default() } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }\" --input-type module"
   },
   "dependencies": {
