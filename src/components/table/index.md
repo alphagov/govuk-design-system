@@ -59,18 +59,36 @@ To learn more about this, read guidance on [extending and modifying components i
 
 {{ example({ group: "components", item: "table", example: "column-widths-custom-classes", html: true, nunjucks: true, open: false, size: "m" }) }}
 
-## Tables with a lot of data
+## Tables with lots of data
 
-If possible, you should aim to have less data in your tables. If you have a lot of data, try to organise it into multiple tables or multiple pages.
+Work to limit how much data you show in a table. If you need to show lots of data, consider splitting it across multiple tables or pages.
 
-If you cannot split your data, you can use the CSS class `govuk-table--small-text-until-tablet`. This class reduces the size of the text on small screens so large amounts of data has more empty space around it. This makes it easier to visually differentiate between each piece of data when read on small screens.
+Tables with lots of data can be difficult for users who:
 
-{% call govukInsetText() %}
+- magnify their screen
+- use devices with smaller screens
+- want to print a copy of the table
 
-  <p>The CSS class <code>govuk-table--small-text-until-tablet</code> is only available in version 5.2 of GOV.UK Frontend and later.</p>
-  <p>Read about <a href="/get-started/new-type-scale/">updating your service to use the new type scale</a>.</p>
-{% endcall %}
+If you cannot split your data, there are other ways to make large tables easier to use.
+
+### Allow text to wrap more often
+
+You can adjust line breaks to allow text wrapping more often to stop columns getting too wide.
+
+To break up long words in tables, use the `govuk-!-text-break-word` font override class along with the [`<wbr>` HTML element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/wbr).
+
+### Show smaller text on smaller screens
+
+You can use the CSS class `govuk-table--small-text-until-tablet`. This class reduces the size of the text on small screens so large amounts of data has more empty space around it. This makes it easier to visually differentiate between each piece of data when read on small screens.
 
 You should not use this class on tables unless your table has a lot of data, because a smaller amount of data is easier to read if the text is larger.
 
 {{ example({ group: "components", item: "table", example: "lots-of-data", html: true, nunjucks: true, open: false, size: "m" }) }}
+
+### Make wide tables scrollable
+
+Sometimes, you might need to show data that makes a table too wide to fit on one screen.
+
+If you're using Nunjucks macro options, use the `scrollable` option to let users scroll horizontally and see more content.
+
+Visual indicators appear at the edges of the table to show users when there's more content to see.
