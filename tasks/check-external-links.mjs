@@ -1,0 +1,41 @@
+import process from 'node:process'
+import { getCACertificates, setDefaultCACertificates } from 'node:tls'
+import { styleText } from 'node:util'
+
+import { LinkChecker, LinkState } from 'linkinator'
+
+// Trust local certificates as well as Node defaults when running locally.
+if (!process.env.CI && process.env.NODE_ENV !== 'production') {
+  setDefaultCACertificates([
+    ...getCACertificates('default'),
+    ...getCACertificates('system')
+  ])
+}
+
+const checker = new LinkChecker()
+
+checker.on('redirect', ({ url, targetUrl }) => {
+  const target = targetUrl ? ` -> ${styleText('cyan', targetUrl)}` : ''
+  console.warn(styleText('yellow', '[REDIRECT]'), url + target)
+})
+
+const { links, passed } = await checker.check({
+  path: 'build',
+  recurse: true,
+  redirects: 'warn',
+  linksToSkip: [
+    String.raw`^https?://([\w-]+\.)*github\.com[:/]`,
+    String.raw`^https?://ukgovernmentdigital\.slack\.com[:/]`,
+    String.raw`^https?://([\w-]+\.)*example\.com[:/]`
+  ]
+})
+
+for (const { url, status, state } of links) {
+  if (state === LinkState.BROKEN) {
+    console.error(styleText('red', `[${status || 'No response'}]`), url)
+  }
+}
+
+if (!passed) {
+  process.exitCode = 1
+}
