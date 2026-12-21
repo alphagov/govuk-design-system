@@ -36,7 +36,7 @@ describe('Site search', () => {
   afterEach(async () => {
     // Reset 'onbeforeunload' to continue navigation
     await page.evaluate(() => {
-      window.onbeforeunload = null
+      window.onbeforeunload = undefined
     })
   })
 
@@ -296,6 +296,7 @@ describe('Site search', () => {
           expect.objectContaining(siteSearchSchema),
           expect.objectContaining(selectItemSchema),
           expect.objectContaining({
+            // eslint-disable-next-line unicorn/no-null
             ecommerce: null
           })
         ])

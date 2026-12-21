@@ -102,8 +102,8 @@ describe('Cookie settings', () => {
         'design_system_cookies_policy=;expires=Thu, 01 Jan 1970 00:00:00 UTC'
     })
 
-    it('returns null if consent cookie not present', async () => {
-      expect(CookieHelpers.getConsentCookie()).toEqual(null)
+    it('returns undefined if consent cookie not present', async () => {
+      expect(CookieHelpers.getConsentCookie()).toEqual(undefined)
     })
 
     it('returns consent cookie object if present', async () => {

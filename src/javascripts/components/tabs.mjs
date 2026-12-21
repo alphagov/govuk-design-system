@@ -190,10 +190,10 @@ export default class AppTabs extends Component {
    * Helper function to get a specific mobile tab by the associated panel ID
    *
    * @param {string} panelId - Tab panel ID
-   * @returns {HTMLButtonElement | null} Mobile tab button
+   * @returns {HTMLButtonElement | undefined} Mobile tab button
    */
   getMobileTab(panelId) {
-    let result = null
+    let result
 
     for (const $tab of this.$mobileTabs) {
       if ($tab.getAttribute('aria-controls') === panelId) {
@@ -208,15 +208,16 @@ export default class AppTabs extends Component {
    * Helper function to get a specific desktop tab by the associated panel ID
    *
    * @param {string} panelId - Tab panel ID
-   * @returns {HTMLAnchorElement | null} Desktop tab link
+   * @returns {HTMLAnchorElement | null | undefined} If `.app-tabs` isn't
+   *   present, return undefined. If `.app-tabs` is present, return either the
+   *   tab container anchor element or `null` if `querySelector` can't find the
+   *   tab container with the specified `panelId`.
    */
   getDesktopTab(panelId) {
     const $desktopTabContainer = this.$root.querySelector('.app-tabs')
     if ($desktopTabContainer) {
       return $desktopTabContainer.querySelector(`[aria-controls="${panelId}"]`)
     }
-
-    return null
   }
 
   /**

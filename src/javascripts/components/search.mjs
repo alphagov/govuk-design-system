@@ -9,10 +9,10 @@ const TIMEOUT = 10 // Time to wait before giving up fetching the search index
 const STATE_DONE = 4 // XHR client readyState DONE
 
 // LunrJS Search index
-let searchIndex = null
-let documentStore = null
+let searchIndex
+let documentStore
 
-let statusMessage = null
+let statusMessage
 let searchQuery = ''
 
 let searchCallback = (searchResults) => {}
@@ -21,7 +21,7 @@ let searchCallback = (searchResults) => {}
 let searchResults = []
 
 // Timer that allows us to only fire events after a user has finished typing
-let inputDebounceTimer = null
+let inputDebounceTimer
 
 // We want to wait a bit before firing events to indicate that
 // someone is looking at a result and not that it's come up in passing.

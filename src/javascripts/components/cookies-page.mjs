@@ -96,7 +96,7 @@ export default class CookiesPage extends Component {
    * Show user preference
    *
    * @param {HTMLFieldSetElement} $cookieFormFieldset - Cookie form fieldset
-   * @param {import('./cookie-functions.mjs').ConsentPreferences | null} preferences - Consent preferences
+   * @param {import('./cookie-functions.mjs').ConsentPreferences | undefined} preferences - Consent preferences
    */
   showUserPreference($cookieFormFieldset, preferences) {
     const cookieType = this.getCookieType($cookieFormFieldset)

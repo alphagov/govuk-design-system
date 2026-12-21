@@ -35,6 +35,9 @@ const COOKIE_CATEGORIES = {
  * this will be ignored.
  */
 const DEFAULT_COOKIE_CONSENT = {
+  // Allow setting `analytics` to `null` because of how `null` vs `undefined`
+  // interacts with `JSON.stringify` and `JSON.parse`
+  // eslint-disable-next-line unicorn/no-null
   analytics: null // Tracks if has been asked at all
 }
 
@@ -107,9 +110,9 @@ export function deleteCookie(name) {
  * Return the user's cookie preferences.
  *
  * If the consent cookie is malformed, or not present,
- * returns null.
+ * returns undefined.
  *
- * @returns {ConsentPreferences | null} Consent preferences
+ * @returns {ConsentPreferences | undefined} Consent preferences
  */
 export function getConsentCookie() {
   const consentCookie = getCookie(CONSENT_COOKIE_NAME)
@@ -119,10 +122,10 @@ export function getConsentCookie() {
     try {
       consentCookieObject = JSON.parse(consentCookie)
     } catch {
-      return null
+      return
     }
   } else {
-    return null
+    return
   }
 
   return consentCookieObject
@@ -136,7 +139,7 @@ export function getConsentCookie() {
  *
  * This is also duplicated in cookie-banner.njk - the two need to be kept in sync
  *
- * @param {ConsentPreferences | null} options - Consent preferences
+ * @param {ConsentPreferences | undefined} options - Consent preferences
  * @returns {boolean} True if consent cookie is valid
  */
 export function isValidConsentCookie(options) {
