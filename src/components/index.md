@@ -3,6 +3,8 @@ layout: layout-pane.njk
 title: Components
 showSubNav: true
 ---
+{% from "_image-card.njk" import imageCard %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full govuk-grid-column-one-half-from-desktop">
     {%- call imageCard({
@@ -13,8 +15,6 @@ showSubNav: true
 If you work in government, find us on the [#govuk-design-system Slack channel](https://ukgovernmentdigital.slack.com/archives/C6DMEH5R6) to get support, give us feedback or share your work with us.
     {% endcall %}
   </div>
-
-  <div class="govuk-grid-row">
   <div class="govuk-grid-column-full govuk-grid-column-one-half-from-desktop">
     {%- call imageCard({
       src: "/community/images/chat-with-us-on-slack.svg",
@@ -24,7 +24,8 @@ If you work in government, find us on the [#govuk-design-system Slack channel](h
 If you work in government, find us on the [#govuk-design-system Slack channel](https://ukgovernmentdigital.slack.com/archives/C6DMEH5R6) to get support, give us feedback or share your work with us.
     {% endcall %}
   </div>
-  
+</div>
+
 Components are reusable parts of a user interface. Using pre-built, core elements allows government teams to build consistent services.
 
 You can also use the individual components in [different patterns](/patterns/) and contexts. For example, you can use the [Text input component](/components/text-input/) to ask for an email address, a National Insurance number or someone’s name.
