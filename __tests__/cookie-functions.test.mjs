@@ -34,13 +34,13 @@ describe('Cookie settings', () => {
       CookieHelpers.setConsentCookie({ analytics: true })
     })
 
-    it('returns null if no cookie present', async () => {
-      expect(CookieHelpers.handleCookie('_ga')).toEqual(null)
+    it('returns undefined if no cookie present', async () => {
+      expect(CookieHelpers.getCookie('_ga')).toEqual(undefined)
     })
 
     it('returns cookie if present', async () => {
-      CookieHelpers.handleCookie('_ga', 'foo')
-      expect(CookieHelpers.handleCookie('_ga')).toEqual('foo')
+      CookieHelpers.setCookie('_ga', 'foo')
+      expect(CookieHelpers.getCookie('_ga')).toEqual('foo')
     })
   })
 
@@ -53,7 +53,7 @@ describe('Cookie settings', () => {
     })
 
     it('doesnt set a cookie with a value if not a recognised name', async () => {
-      CookieHelpers.handleCookie('myCookie', 'myValue')
+      CookieHelpers.setCookie('myCookie', 'myValue')
 
       expect(document.cookie).toEqual('')
     })
@@ -62,13 +62,13 @@ describe('Cookie settings', () => {
       document.cookie = 'myCookie=hello; path=/'
       document.cookie = 'otherCookie=world; path=/'
 
-      CookieHelpers.handleCookie('otherCookie', null)
+      CookieHelpers.deleteCookie('otherCookie')
 
       expect(document.cookie).toEqual('myCookie=hello')
     })
 
     it('sets allowed cookie with no options', async () => {
-      CookieHelpers.handleCookie(
+      CookieHelpers.setCookie(
         'design_system_cookies_policy',
         '{"analytics":false}'
       )
@@ -79,7 +79,7 @@ describe('Cookie settings', () => {
     })
 
     it('sets allowed cookie with options', async () => {
-      CookieHelpers.handleCookie(
+      CookieHelpers.setCookie(
         'design_system_cookies_policy',
         '{"analytics":false}',
         { days: 100 }
@@ -152,8 +152,8 @@ describe('Cookie settings', () => {
           'design_system_cookies_policy={"analytics":false,"version":2}'
         )
         // Make sure those analytics cookies are definitely gone
-        expect(CookieHelpers.handleCookie('_ga')).toEqual(null)
-        expect(CookieHelpers.handleCookie('_ga_govuk_shared')).toEqual(null)
+        expect(CookieHelpers.getCookie('_ga')).toEqual(undefined)
+        expect(CookieHelpers.getCookie('_ga_govuk_shared')).toEqual(undefined)
       })
     })
 
@@ -256,8 +256,8 @@ describe('Cookie settings', () => {
       document.cookie =
         'design_system_cookies_policy={"analytics":true,"version":0}'
 
-      CookieHelpers.handleCookie('_ga', 'foo')
-      expect(CookieHelpers.handleCookie('_ga')).toEqual(null)
+      CookieHelpers.setCookie('_ga', 'foo')
+      expect(CookieHelpers.getCookie('_ga')).toEqual(undefined)
     })
 
     it('resetCookies deletes cookies if consent cookie is old version', async () => {
@@ -303,7 +303,7 @@ describe('Cookie settings', () => {
     it('deletes cookies set with a domain attribute', async () => {
       document.cookie = 'my_cookie=test;domain=design-system.service.gov.uk'
 
-      CookieHelpers.handleCookie('my_cookie', null)
+      CookieHelpers.deleteCookie('my_cookie')
 
       expect(document.cookie).toEqual('')
     })
@@ -311,7 +311,7 @@ describe('Cookie settings', () => {
     it('deletes cookies set without a domain attribute', async () => {
       document.cookie = 'my_cookie_2=test'
 
-      CookieHelpers.handleCookie('my_cookie_2', null)
+      CookieHelpers.deleteCookie('my_cookie_2')
 
       expect(document.cookie).toEqual('')
     })
