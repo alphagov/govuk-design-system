@@ -291,7 +291,7 @@ function userAllowsCookie(cookieName) {
   for (const category of Object.keys(COOKIE_CATEGORIES)) {
     const cookiesInCategory = COOKIE_CATEGORIES[category]
 
-    if (cookiesInCategory.indexOf(cookieName) !== '-1') {
+    if (cookiesInCategory.includes(cookieName)) {
       return userAllowsCookieCategory(category, cookiePreferences)
     }
   }
