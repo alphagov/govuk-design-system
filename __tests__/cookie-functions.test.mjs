@@ -34,8 +34,8 @@ describe('Cookie settings', () => {
       CookieHelpers.setConsentCookie({ analytics: true })
     })
 
-    it('returns null if no cookie present', async () => {
-      expect(CookieHelpers.getCookie('_ga')).toEqual(null)
+    it('returns undefined if no cookie present', async () => {
+      expect(CookieHelpers.getCookie('_ga')).toEqual(undefined)
     })
 
     it('returns cookie if present', async () => {
@@ -152,8 +152,8 @@ describe('Cookie settings', () => {
           'design_system_cookies_policy={"analytics":false,"version":2}'
         )
         // Make sure those analytics cookies are definitely gone
-        expect(CookieHelpers.getCookie('_ga')).toEqual(null)
-        expect(CookieHelpers.getCookie('_ga_govuk_shared')).toEqual(null)
+        expect(CookieHelpers.getCookie('_ga')).toEqual(undefined)
+        expect(CookieHelpers.getCookie('_ga_govuk_shared')).toEqual(undefined)
       })
     })
 
@@ -257,7 +257,7 @@ describe('Cookie settings', () => {
         'design_system_cookies_policy={"analytics":true,"version":0}'
 
       CookieHelpers.setCookie('_ga', 'foo')
-      expect(CookieHelpers.getCookie('_ga')).toEqual(null)
+      expect(CookieHelpers.getCookie('_ga')).toEqual(undefined)
     })
 
     it('resetCookies deletes cookies if consent cookie is old version', async () => {

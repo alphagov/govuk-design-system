@@ -42,7 +42,7 @@ const DEFAULT_COOKIE_CONSENT = {
  * Get cookie by name
  *
  * @param {string} name - Cookie name
- * @returns {string | null} Cookie value
+ * @returns {string | undefined} Cookie value
  */
 export function getCookie(name) {
   const nameEQ = `${name}=`
@@ -56,8 +56,6 @@ export function getCookie(name) {
       return decodeURIComponent(cookie.substring(nameEQ.length))
     }
   }
-
-  return null
 }
 
 /**
@@ -94,7 +92,7 @@ export function setCookie(name, value, options) {
  * @param {string} name - Cookie name
  */
 export function deleteCookie(name) {
-  if (getCookie(name)) {
+  if (getCookie(name) !== undefined) {
     // Cookies need to be deleted in the same level of specificity in which they were set
     // If a cookie was set with a specified domain, it needs to be specified when deleted
     // If a cookie wasn't set with the domain attribute, it shouldn't be there when deleted
