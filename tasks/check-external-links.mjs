@@ -15,8 +15,13 @@ if (!process.env.CI && process.env.NODE_ENV !== 'production') {
 const checker = new LinkChecker()
 
 checker.on('redirect', ({ url, targetUrl }) => {
+  const targetHost = targetUrl && URL.parse(targetUrl, url)?.hostname
+  const label =
+    targetHost && targetHost !== new URL(url).hostname
+      ? styleText(['bold', 'magenta'], '[CROSS-DOMAIN REDIRECT]')
+      : styleText('yellow', '[REDIRECT]')
   const target = targetUrl ? ` -> ${styleText('cyan', targetUrl)}` : ''
-  console.warn(styleText('yellow', '[REDIRECT]'), url + target)
+  console.warn(label, url + target)
 })
 
 const { links, passed } = await checker.check({
