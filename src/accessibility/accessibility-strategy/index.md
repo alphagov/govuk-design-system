@@ -248,7 +248,7 @@ Manual testing for a style, component or pattern follows our own [guidance on es
 
 Additionally, the team follows the [GOV.UK Service manual guidance on testing with assistive technologies](https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies).
 
-The team records results on our [accessibility testing template spreadsheet (Google Sheet)](https://docs.google.com/spreadsheets/d/1O0rWoH3ah_rj2iJ2We9VfyHNOr0gOVItXRy3vKzuYSw/edit?usp=sharing), which lists the specific browser and assistive technology combinations with which we test.
+The team records results for each specific browser and assistive technology combination with which we test.
 
 Currently, the team uses desktop-type devices to access assistive technologies in the following ways:
 
@@ -267,7 +267,7 @@ Accessibility user research often includes activities such as:
 - user interviews
 - surveys
 
-[To ensure services are accessible, user research must include disabled people](https://www.gov.uk/service-manual/helping-people-to-use-your-service/making-your-service-accessible-an-introduction#meeting-government-accessibility-requirements) and should also include people with a variety of access needs and impairment types.
+[To ensure services are accessible, user research must include disabled people](https://www.gov.uk/service-manual/helping-people-to-use-your-service/making-your-service-accessible-an-introduction#how-to-meet-government-accessibility-requirements) and should also include people with a variety of access needs and impairment types.
 
 The majority of accessibility user research results are contributed by service teams and the broader communities that use the GOV.UK Design System.
 

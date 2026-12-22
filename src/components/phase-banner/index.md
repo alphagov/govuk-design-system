@@ -40,4 +40,4 @@ You can choose to place the Phase banner in a more appropriate place for your se
 
 Use the [Feedback component](/components/feedback/) to ask users to give feedback about your service and provide them with a link to a feedback page.
 
-[Find out what feedback you need to collect at each phase](https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction#user-satisfaction-through-each-service-phase) in the GOV.UK Service Manual.
+[Find out what feedback you need to collect at each phase](https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction#measure-user-satisfaction-through-each-service-phase) in the GOV.UK Service Manual.
