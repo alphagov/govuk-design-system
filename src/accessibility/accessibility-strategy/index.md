@@ -17,7 +17,7 @@ Using the GOV.UK Design System in a service does not immediately make that servi
 
 ## Accessibility and design systems
 
-At least [1 in 5 people report having a disability](https://www.scope.org.uk/media/disability-facts-figures/) in the UK, making accessibility an essential consideration for all UK Government services and websites. The GOV.UK Design System supports hundreds of services, which receive millions of views every month. Embedding web accessibility within a central design system allows us to influence baseline accessibility across these hundreds of services.
+At least [1 in 5 people report having a disability](https://www.scope.org.uk/media/disability-facts-figures) in the UK, making accessibility an essential consideration for all UK Government services and websites. The GOV.UK Design System supports hundreds of services, which receive millions of views every month. Embedding web accessibility within a central design system allows us to influence baseline accessibility across these hundreds of services.
 
 To learn more about why accessibility is essential when building digital services, [read the ‘understanding accessibility requirements’ guidance for public sector bodies](https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps).
 

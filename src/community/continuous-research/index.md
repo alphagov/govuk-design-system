@@ -34,7 +34,7 @@ There are no right or wrong answers. We’re only interested in your experiences
 
 ## Apply to participate in a session
 
-If you’re interested in speaking with us in a session, [sign up on our Microsoft Form](https://forms.office.com/Pages/ResponsePage.aspx?id=BXCsy8EC60O0l-ZJLRst2PsdZuZ5_5dKhb3nk5DMbgZUOUtLMlc5UDdKUklCVlVMR0JPOFE5VDRYTC4u).
+If you’re interested in speaking with us in a session, [sign up on our Microsoft Form](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=BXCsy8EC60O0l-ZJLRst2PsdZuZ5_5dKhb3nk5DMbgZUOUtLMlc5UDdKUklCVlVMR0JPOFE5VDRYTC4u).
 
 You can also sign up by contacting us by email or cross-government Slack with the subject line “Design System research sessions”. Be sure to also tell us:
 

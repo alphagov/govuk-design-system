@@ -28,4 +28,4 @@ Organisers will reinforce this code within events and on our platforms. If you h
 
 Alternatively you can [contact the Design System team](/contact/) and a member of the team will get back to you.
 
-(These guidelines are adapted from [Afrotech Fest code of conduct](https://www.afrotechfest.co.uk/coc/), [Code for America code of conduct](http://www.cvent.com/events/code-for-america-summit-2018/custom-40-e12d85b157b94d69b80d8911cc641d36.aspx), [UKGovcamp code of conduct](https://www.ukgovcamp.com/code-of-conduct/), and Services Week 2021 code of conduct.)
+(These guidelines are adapted from [Afrotech Fest code of conduct](https://www.afrotechfest.co.uk/coc/), [Code for America code of conduct](https://codeforamerica.org/code-of-conduct/), [UKGovcamp code of conduct](https://www.ukgovcamp.com/code-of-conduct/), and Services Week 2021 code of conduct.)

@@ -97,7 +97,7 @@ Find out how our community works and how to be a part of it.
 
 [Iterating the GOV.UK Design System contribution model (blog post)](https://designnotes.blog.gov.uk/2023/05/31/iterating-the-gov-uk-design-system-contribution-model/) – 31 May 2023
 
-[Why I contribute to the GOV.UK Design System (and why you should too) (blog post)](https://x-govuk.github.io/posts/contributing-to-govuk-design-system/) – 7 April 2022
+[Why I contribute to the GOV.UK Design System (and why you should too) (blog post)](https://x-govuk.org/posts/contributing-to-govuk-design-system/) – 7 April 2022
 
 [GDS Podcast, Maps in services (podcast)](https://gds.blog.gov.uk/2021/11/30/podcast-maps-in-services/) – 30 November 2021
 

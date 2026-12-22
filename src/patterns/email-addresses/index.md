@@ -41,7 +41,7 @@ If the email address field is part of a sign-in box, you do not need to say ‘W
 
 ### Make sure the field works for all of your users
 
-Make sure the field can accommodate up to 254 characters, which is the [longest an email address can be](https://www.rfc-editor.org/errata_search.php?rfc=3696&eid=1690).
+Make sure the field can accommodate up to 254 characters, which is the [longest an email address can be](https://errata.rfc-editor.org/search/?errata_id=1690&rfc_number=3696).
 
 ### Help users to enter a valid email address
 
