@@ -25,19 +25,21 @@ You should use archiving when you have consciously removed a page or section or 
 
 ## Creating a redirect
 
-301 redirects can be created via [netlify's redirect config options](https://docs.netlify.com/routing/redirects/). To do this:
+301 redirects can be created via our own website pages' frontmatter. Note that you can only create a redirect from a deleted page to another page within the Design System website and cannot redirect to external URLs.
 
-1. Go to our [netlify.toml file](../../netlify.toml)
-2. Under the comment `# Redirect pages that have moved` add the following:
+To create a redirect:
+
+1. Go to the index file of the page or section you want to redirect your deleted page to (the `index.md` file)
+2. In the frontmatter at the top of the file (marked between two `---` dividers), add the following new parameter:
 
 ```plaintext
-[[redirects]]
-  from = "/your/old/url/"
-  to = "/your/new/url/"
-  status = 301
+redirects:
+- /url/of/my/old/page
 ```
 
-3. Test that the URL is working correctly by creating a PR and testing the redirect in the netlify preview
+You can add multiple redirects to the same page by adding new list items to the `redirects` parameter.
+
+3. Test your redirect by either opening a new pull request or running the website on your local device and entering the URL you've set up a redirect for
 
 ## Creating an archive page
 
