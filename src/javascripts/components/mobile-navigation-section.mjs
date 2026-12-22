@@ -75,7 +75,7 @@ class MobileNavigationSection extends Component {
    * @param {boolean} value - Whether the section is expanded
    */
   set expanded(value) {
-    this.$button.setAttribute('aria-expanded', `${value}`)
+    this.$button.setAttribute('aria-expanded', value.toString())
 
     if (value) {
       this.$subnav.removeAttribute('hidden')

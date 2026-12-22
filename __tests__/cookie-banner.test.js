@@ -23,7 +23,7 @@ describe('Cookie banner', () => {
   }
 
   async function setup() {
-    $module = await page.$(`div[data-cookie-category="${'analytics'}"]`)
+    $module = await page.$('div[data-cookie-category="analytics"]')
     $message = await $module.$('.js-cookie-banner-message')
 
     // Accept or reject buttons
