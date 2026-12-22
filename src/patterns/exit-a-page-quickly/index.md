@@ -93,7 +93,7 @@ What you include will depend on your service and who uses it. But wherever pract
 Useful resources to help write this safety advice include:
 
 - [Refuge: Secure your tech](https://refugetechsafety.org/secure-your-tech/)
-- [Women’s Aid: Cover your tracks online](https://www.womensaid.org.uk/information-support/what-is-domestic-abuse/cover-your-tracks-online/)
+- [Women’s Aid: Cover your tracks online](https://womensaid.org.uk/information-support/what-is-domestic-abuse/cover-your-tracks-online/)
 - [National Cyber Security Centre: Information for individuals and families](https://www.ncsc.gov.uk/section/advice-guidance/you-your-family)
 
 Let us know of any other useful resources we should add to the list.
@@ -104,8 +104,8 @@ The design of this pattern is based on research from a specialist provider of se
 
 Live examples of similar components can be found on these websites:
 
-- [GOV.UK: Check if you can get legal aid](https://www.gov.uk/check-legal-aid)
+- [GOV.UK: Check if you can get legal aid](https://www.gov.uk/legal-aid/check-legal-aid)
 - [GOV.UK: Apply for help arranging child maintenance](https://child-maintenance.service.gov.uk/apply/)
 - [mygov.scot: Domestic abuse support](https://www.mygov.scot/domestic-abuse)
-- [Women’s aid website](https://www.womensaid.org.uk/)
+- [Women’s aid website](https://womensaid.org.uk/)
 - [Refuge website](https://www.nationaldahelpline.org.uk/)

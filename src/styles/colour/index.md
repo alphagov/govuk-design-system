@@ -85,5 +85,5 @@ This file is maintained on a best effort basis and is assembled from a number of
 
 - [UK Government brand resource centre](https://brand.gov.uk/)
 - Cabinet Office branding team
-- [Design102](https://design102.co.uk/), the government's in-house design studio
+- [Design102](https://d102.co.uk/), the government's in-house design studio
 - Communications teams from individual organisations

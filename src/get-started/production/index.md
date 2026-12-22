@@ -33,7 +33,7 @@ We recommend [installing GOV.UK Frontend using npm](https://frontend.design-syst
 
 Using this option, you will be able to:
 
-- [selectively include the CSS for individual components](https://frontend.design-system.service.gov.uk/import-css/)
+- [selectively include the CSS for individual components](https://frontend.design-system.service.gov.uk/include-css/)
 - [selectively include the JavaScript for individual components](https://frontend.design-system.service.gov.uk/import-javascript/)
 - build your own styles or components based on the palette or typography and spacing mixins
 - customise the build (for example, overriding colours or enabling global styles)
@@ -47,7 +47,7 @@ Using this option, you will be able to include all the CSS and JavaScript of GOV
 
 You will not be able to:
 
-- [selectively include the CSS for individual components](https://frontend.design-system.service.gov.uk/import-css/)
+- [selectively include the CSS for individual components](https://frontend.design-system.service.gov.uk/include-css/)
 - [selectively include the JavaScript for individual components](https://frontend.design-system.service.gov.uk/import-javascript/)
 - build your own styles or components based on the palette or typography and spacing mixins
 - customise the build, for example, overriding colours or enabling global styles
