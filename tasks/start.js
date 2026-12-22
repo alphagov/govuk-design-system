@@ -12,26 +12,16 @@ const govukFrontendPackageJson = dirname(
   require.resolve('govuk-frontend/package.json')
 )
 let bs
-let nunjucksWatcher
 
 // Watch for changes to the views directory. These templates are cached by the
 // nunjucks transformer, so the cache must be cleared when they change.
-function setupNunjucksWatcher() {
-  if (nunjucksWatcher) {
-    return
-  }
-
-  nunjucksWatcher = watch(
-    paths.views,
-    { recursive: true },
-    (eventType, filename) => {
-      if (!filename || !filename.endsWith('.njk')) {
-        return
-      }
-
+async function watchNunjucksTemplates() {
+  const watcher = watch(paths.views, { recursive: true })
+  for await (const { filename } of watcher) {
+    if (!filename || filename.endsWith('.njk') || filename.endsWith('.md')) {
       nunjucksTransformer.resetCache()
     }
-  )
+  }
 }
 
 metalsmith
@@ -54,7 +44,7 @@ metalsmith
         return
       }
 
-      setupNunjucksWatcher()
+      watchNunjucksTemplates()
 
       // Setup synchronised browser testing
       bs = browserSync.create()
