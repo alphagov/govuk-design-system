@@ -406,7 +406,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/no-unsafe-string-replacement': 'off',
       'unicorn/no-useless-template-literals': 'off',
       'unicorn/operator-assignment': 'off',
       'unicorn/prefer-add-event-listener': 'off',
