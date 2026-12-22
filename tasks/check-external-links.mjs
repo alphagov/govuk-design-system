@@ -28,6 +28,7 @@ const { links, passed } = await checker.check({
   path: 'build',
   recurse: true,
   redirects: 'warn',
+  checkFragments: true,
   linksToSkip: [
     String.raw`^https?://([\w-]+\.)*github\.com[:/]`,
     String.raw`^https?://ukgovernmentdigital\.slack\.com[:/]`,
@@ -37,7 +38,11 @@ const { links, passed } = await checker.check({
 
 for (const { url, status, state } of links) {
   if (state === LinkState.BROKEN) {
-    console.error(styleText('red', `[${status || 'No response'}]`), url)
+    const label =
+      status && status >= 200 && status < 300 && url.includes('#')
+        ? 'BROKEN FRAGMENT'
+        : status || 'No response'
+    console.error(styleText('red', `[${label}]`), url)
   }
 }
 
