@@ -15,7 +15,7 @@ describe('Site search', () => {
   let $wrapper
   let $searchInput
 
-  async function setup(page) {
+  async function setup() {
     $module = await page.$('[data-module="app-search"]')
 
     $wrapper = await $module.$('.app-site-search__wrapper')
@@ -30,7 +30,7 @@ describe('Site search', () => {
     page.removeAllListeners('request')
 
     await goTo(page, '/')
-    await setup(page)
+    await setup()
   })
 
   afterEach(async () => {
@@ -117,7 +117,7 @@ describe('Site search', () => {
 
     // Reload page again
     await page.reload()
-    await setup(page)
+    await setup()
 
     await $searchInput.click()
     await typeText($searchInput, 'lorem')
@@ -139,7 +139,7 @@ describe('Site search', () => {
 
     // Reload page again
     await page.reload()
-    await setup(page)
+    await setup()
 
     await $searchInput.click()
     await typeText($searchInput, 'd')

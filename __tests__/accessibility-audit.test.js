@@ -2,7 +2,7 @@ const { AxePuppeteer } = require('@axe-core/puppeteer')
 
 const { goTo } = require('./helpers/puppeteer.js')
 
-async function analyze(page, path) {
+async function analyze(path) {
   await goTo(page, path)
 
   const axe = new AxePuppeteer(page)
@@ -29,35 +29,35 @@ async function analyze(page, path) {
 describe('Accessibility Audit', () => {
   describe('Home page - layout.njk', () => {
     it('validates', async () => {
-      const results = await analyze(page, '/')
+      const results = await analyze('/')
       expect(results).toHaveNoViolations()
     })
   })
 
   describe('Component page - layout-pane.njk', () => {
     it('validates', async () => {
-      const results = await analyze(page, '/components/radios/')
+      const results = await analyze('/components/radios/')
       expect(results).toHaveNoViolations()
     })
   })
 
   describe('Patterns page - layout-pane.njk', () => {
     it('validates', async () => {
-      const results = await analyze(page, '/patterns/addresses/')
+      const results = await analyze('/patterns/addresses/')
       expect(results).toHaveNoViolations()
     })
   })
 
   describe('Get in touch page - layout-single-page.njk', () => {
     it('validates', async () => {
-      const results = await analyze(page, '/contact/')
+      const results = await analyze('/contact/')
       expect(results).toHaveNoViolations()
     })
   })
 
   describe('Site Map page - layout-sitemap.njk', () => {
     it('validates', async () => {
-      const results = await analyze(page, '/sitemap/')
+      const results = await analyze('/sitemap/')
       expect(results).toHaveNoViolations()
     })
   })

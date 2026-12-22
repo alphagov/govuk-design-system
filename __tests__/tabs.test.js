@@ -7,7 +7,7 @@ describe('Component page', () => {
   let $tabsLinks
   let $tabsContainers
 
-  async function setup(page) {
+  async function setup() {
     $module = await page.$('[data-module="app-tabs"]')
 
     $tabsItems = await $module.$$('.app-tabs__item')
@@ -19,7 +19,7 @@ describe('Component page', () => {
     await page.setJavaScriptEnabled(true)
 
     await goTo(page, '/components/back-link/')
-    await setup(page)
+    await setup()
   })
 
   describe('when JavaScript is unavailable or fails', () => {
@@ -28,7 +28,7 @@ describe('Component page', () => {
 
       // Reload page again
       await page.reload()
-      await setup(page)
+      await setup()
 
       const visibleTabs = await Promise.all(
         $tabsContainers.map(($tabsContainer) => isVisible($tabsContainer))

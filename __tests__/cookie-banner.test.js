@@ -22,10 +22,8 @@ describe('Cookie banner', () => {
     url: `http://localhost:${ports.preview}`
   }
 
-  async function setup(page, cookieCategory) {
-    $module = await page.$(
-      `div[data-cookie-category="${cookieCategory || 'analytics'}"]`
-    )
+  async function setup() {
+    $module = await page.$(`div[data-cookie-category="${'analytics'}"]`)
     $message = await $module.$('.js-cookie-banner-message')
 
     // Accept or reject buttons
@@ -55,7 +53,7 @@ describe('Cookie banner', () => {
     page.on('request', mockGoogleTagManagerScript)
 
     await goTo(page, '/')
-    await setup(page)
+    await setup()
   })
 
   afterEach(async () => {
@@ -67,7 +65,7 @@ describe('Cookie banner', () => {
     await page.setCookie(cookieParameter)
 
     await goTo(page, '/cookies/')
-    await setup(page)
+    await setup()
 
     await expect(isVisible($module)).resolves.toBe(false)
   })
@@ -78,7 +76,7 @@ describe('Cookie banner', () => {
 
       // Reload page again
       await page.reload()
-      await setup(page)
+      await setup()
 
       await expect(isVisible($module)).resolves.toBe(false)
     })
@@ -95,7 +93,7 @@ describe('Cookie banner', () => {
 
       // Reload page again
       await page.reload()
-      await setup(page)
+      await setup()
 
       await expect(isVisible($module)).resolves.toBe(true)
     })
@@ -106,7 +104,7 @@ describe('Cookie banner', () => {
 
       // Reload page again
       await page.reload()
-      await setup(page)
+      await setup()
 
       await expect(isVisible($module)).resolves.toBe(false)
     })

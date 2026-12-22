@@ -5,7 +5,7 @@ describe('Back to top', () => {
   let $backToTopLink
   let pageHeight
 
-  async function setup(page) {
+  async function setup() {
     $module = await page.$('[data-module="app-back-to-top"]')
     $backToTopLink = await $module.$('a')
 
@@ -14,7 +14,7 @@ describe('Back to top', () => {
       (await page.$eval('body', ($element) => $element.scrollHeight)) ?? 0
   }
 
-  function scrollTo(page, scrollY) {
+  function scrollTo(scrollY) {
     return page.evaluate((y) => window.scroll(0, y), scrollY)
   }
 
@@ -22,8 +22,8 @@ describe('Back to top', () => {
     await page.setJavaScriptEnabled(true)
 
     await goTo(page, '/styles/colour/')
-    await scrollTo(page, 0)
-    await setup(page)
+    await scrollTo(0)
+    await setup()
   })
 
   it('is always visible when JavaScript is disabled', async () => {
@@ -31,14 +31,14 @@ describe('Back to top', () => {
 
     // Reload page again
     await page.reload()
-    await setup(page)
+    await setup()
 
     // Visible on page
     await expect(isVisible($backToTopLink)).resolves.toBe(true)
   })
 
   it('is hidden when at the top of the page', async () => {
-    await scrollTo(page, 0)
+    await scrollTo(0)
 
     // Visible on page, hidden from viewport
     await expect(isVisible($backToTopLink)).resolves.toBe(true)
@@ -46,7 +46,7 @@ describe('Back to top', () => {
   })
 
   it('is visible when at the bottom of the page', async () => {
-    await scrollTo(page, pageHeight)
+    await scrollTo(pageHeight)
 
     // Visible on page, shown in viewport
     await expect(isVisible($backToTopLink)).resolves.toBe(true)
@@ -54,7 +54,7 @@ describe('Back to top', () => {
   })
 
   it('goes back to the top of the page when interacted with', async () => {
-    await scrollTo(page, pageHeight)
+    await scrollTo(pageHeight)
     await $backToTopLink.click()
 
     // Scrolled to top
