@@ -30,7 +30,7 @@
     "lint:scss": "npm run lint:scss:cli -- \"**/*.{md,scss}\"",
     "lint:scss:cli": "stylelint --cache --cache-location .cache/stylelint --cache-strategy content --color --max-warnings 0",
     "lint:types": "tsc --build tsconfig.json",
-    "check-links": "linkinator build --skip \"^https?://(?!127\\.0\\.0\\.1:|localhost:)\" --recurse --redirects error --check-fragments --verbosity error",
+    "check-links": "linkinator build --skip \"^https?://(?!127\\.0\\.0\\.1:|localhost:)\" --recurse --redirects error --check-fragments --check-css --verbosity error",
     "check-external-links": "node tasks/check-external-links.mjs",
     "prepare": "node -e \"try { (await import('husky')).default() } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }\" --input-type module"
   },
