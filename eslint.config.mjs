@@ -351,7 +351,12 @@ export default defineConfig([
     rules: {
       // Because of `describe` and `it`, we need to be a bit looser on nesting
       // in tests
-      'max-nested-callbacks': 'off'
+      'max-nested-callbacks': 'off',
+
+      // Allow using 'on' functions in tests because of how we're handling
+      // unloading via puppeteer in some of our tests which is trickier to
+      // manage via `addEventListener` and `removeEventListener`
+      'unicorn/prefer-add-event-listener': 'off'
     }
   },
   {
@@ -406,7 +411,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/prefer-add-event-listener': 'off',
       'unicorn/prefer-array-flat-map': 'off',
       'unicorn/prefer-array-some': 'off',
       'unicorn/prefer-combined-guards': 'off',

@@ -90,7 +90,7 @@ export default class Search extends Component {
     request.timeout = TIMEOUT * 1000
     statusMessage = 'Loading search index'
 
-    request.onreadystatechange = () => {
+    request.addEventListener('readystatechange', () => {
       if (request.readyState === STATE_DONE) {
         if (request.status === 200) {
           const response = request.responseText
@@ -103,7 +103,7 @@ export default class Search extends Component {
           statusMessage = 'Failed to load the search index'
         }
       }
-    }
+    })
 
     request.send()
   }
