@@ -2,10 +2,14 @@
  * @jest-environment jsdom
  */
 
-/* eslint-disable unicorn/no-document-cookie --
+/* eslint-disable unicorn/no-document-cookie, unicorn/no-global-object-property-assignment --
  * We can't support the cookie store API for client js as it doesn't fall within
  * our browser support. Since the cookie functions js uses `document.cookie`
  * and cookie strings, maintain that usage in tests for accurate coverage.
+ *
+ * A lot of our analytics have systems deeply tied to setting attributes on
+ * `window`. This needs deeper thought to consider how we untangle that in our
+ * analytics.
  **/
 
 import * as Analytics from '../src/javascripts/components/analytics.mjs'
@@ -20,12 +24,11 @@ describe('Cookie settings', () => {
 
   afterEach(() => {
     // Delete test cookies
-    const cookies = document.cookie.split(';')
-    cookies.forEach((cookie) => {
+    for (const cookie of document.cookie.split(';')) {
       const name = cookie.split('=', 1)[0]
       document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`
       document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=${location.hostname};path=/`
-    })
+    }
   })
 
   describe('Reading a cookie', () => {
@@ -99,8 +102,8 @@ describe('Cookie settings', () => {
         'design_system_cookies_policy=;expires=Thu, 01 Jan 1970 00:00:00 UTC'
     })
 
-    it('returns null if consent cookie not present', async () => {
-      expect(CookieHelpers.getConsentCookie()).toEqual(null)
+    it('returns undefined if consent cookie not present', async () => {
+      expect(CookieHelpers.getConsentCookie()).toEqual(undefined)
     })
 
     it('returns consent cookie object if present', async () => {

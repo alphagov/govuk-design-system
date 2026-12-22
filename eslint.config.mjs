@@ -323,7 +323,12 @@ export default defineConfig([
       'unicorn/logical-assignment-operators': 'off',
 
       // The cookie store API doesn't meet our browser support
-      'unicorn/no-document-cookie': 'off'
+      'unicorn/no-document-cookie': 'off',
+
+      // A lot of our analytics have systems deeply tied to setting attributes
+      // on `window`. This needs deeper thought to consider how we untangle
+      // that in our analytics.
+      'unicorn/no-global-object-property-assignment': 'off'
     }
   },
   {
@@ -346,7 +351,12 @@ export default defineConfig([
     rules: {
       // Because of `describe` and `it`, we need to be a bit looser on nesting
       // in tests
-      'max-nested-callbacks': 'off'
+      'max-nested-callbacks': 'off',
+
+      // Allow using 'on' functions in tests because of how we're handling
+      // unloading via puppeteer in some of our tests which is trickier to
+      // manage via `addEventListener` and `removeEventListener`
+      'unicorn/prefer-add-event-listener': 'off'
     }
   },
   {
@@ -401,16 +411,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/no-for-each': 'off',
-      'unicorn/no-global-object-property-assignment': 'off',
-      'unicorn/no-negated-condition': 'off',
-      'unicorn/no-null': 'off',
-      'unicorn/no-unnecessary-parameters': 'off',
-      'unicorn/no-unsafe-string-replacement': 'off',
-      'unicorn/no-useless-template-literals': 'off',
-      'unicorn/operator-assignment': 'off',
-      'unicorn/prefer-add-event-listener': 'off',
-      'unicorn/prefer-array-flat-map': 'off',
       'unicorn/prefer-array-some': 'off',
       'unicorn/prefer-combined-guards': 'off',
       'unicorn/prefer-continue': 'off',

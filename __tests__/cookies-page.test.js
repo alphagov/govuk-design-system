@@ -12,7 +12,7 @@ describe('Cookies page', () => {
   let $radioNoAnalytics
   let $buttonSave
 
-  async function setup(page) {
+  async function setup() {
     $module = await page.$('[data-module="app-cookies-page"]')
     $radioYesAnalytics = await $module.$(
       'input[name="cookies[analytics]"][value="yes"]'
@@ -36,7 +36,7 @@ describe('Cookies page', () => {
     page.on('request', mockGoogleTagManagerScript)
 
     await goTo(page, '/cookies')
-    await setup(page)
+    await setup()
   })
 
   afterEach(async () => {
@@ -49,7 +49,7 @@ describe('Cookies page', () => {
 
     // Reload page again
     await page.reload()
-    await setup(page)
+    await setup()
 
     await expect(isVisible($radioYesAnalytics)).resolves.toBe(false)
     await expect(isVisible($radioNoAnalytics)).resolves.toBe(false)
@@ -154,7 +154,7 @@ describe('Cookies page', () => {
 
     // Reload page again
     await page.reload()
-    await setup(page)
+    await setup()
 
     await expect(getProperty($radioYesAnalytics, 'checked')).resolves.toBe(
       false
@@ -167,7 +167,7 @@ describe('Cookies page', () => {
 
     // Reload page again
     await page.reload()
-    await setup(page)
+    await setup()
 
     await expect(getProperty($radioYesAnalytics, 'checked')).resolves.toBe(true)
     await expect(getProperty($radioNoAnalytics, 'checked')).resolves.toBe(false)

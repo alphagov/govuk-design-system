@@ -1,3 +1,9 @@
+/* eslint-disable unicorn/no-global-object-property-assignment --
+ * A lot of our analytics have systems deeply tied to setting attributes on
+ * `window`. This needs deeper thought to consider how we untangle that in our
+ * analytics.
+ **/
+
 const { goTo, getProperty, typeText } = require('./helpers/puppeteer.js')
 
 // Regex that can be used to match on fingerprinted search index files
@@ -9,7 +15,7 @@ describe('Site search', () => {
   let $wrapper
   let $searchInput
 
-  async function setup(page) {
+  async function setup() {
     $module = await page.$('[data-module="app-search"]')
 
     $wrapper = await $module.$('.app-site-search__wrapper')
@@ -24,13 +30,13 @@ describe('Site search', () => {
     page.removeAllListeners('request')
 
     await goTo(page, '/')
-    await setup(page)
+    await setup()
   })
 
   afterEach(async () => {
     // Reset 'onbeforeunload' to continue navigation
     await page.evaluate(() => {
-      window.onbeforeunload = null
+      window.onbeforeunload = undefined
     })
   })
 
@@ -111,7 +117,7 @@ describe('Site search', () => {
 
     // Reload page again
     await page.reload()
-    await setup(page)
+    await setup()
 
     await $searchInput.click()
     await typeText($searchInput, 'lorem')
@@ -133,7 +139,7 @@ describe('Site search', () => {
 
     // Reload page again
     await page.reload()
-    await setup(page)
+    await setup()
 
     await $searchInput.click()
     await typeText($searchInput, 'd')
@@ -290,6 +296,7 @@ describe('Site search', () => {
           expect.objectContaining(siteSearchSchema),
           expect.objectContaining(selectItemSchema),
           expect.objectContaining({
+            // eslint-disable-next-line unicorn/no-null
             ecommerce: null
           })
         ])

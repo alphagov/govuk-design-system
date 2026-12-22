@@ -48,10 +48,10 @@ export default class CookiesPage extends Component {
 
     const cookieConsent = getConsentCookie()
 
-    this.$cookieFormFieldsets.forEach(($cookieFormFieldset) => {
+    for (const $cookieFormFieldset of this.$cookieFormFieldsets) {
       this.showUserPreference($cookieFormFieldset, cookieConsent)
       $cookieFormFieldset.removeAttribute('hidden')
-    })
+    }
 
     // Show submit button
     this.$cookieFormButton.removeAttribute('hidden')
@@ -72,10 +72,10 @@ export default class CookiesPage extends Component {
 
     const preferences = {}
 
-    this.$cookieFormFieldsets.forEach(($cookieFormFieldset) => {
+    for (const $cookieFormFieldset of this.$cookieFormFieldsets) {
       const cookieType = this.getCookieType($cookieFormFieldset)
       if (!cookieType) {
-        return
+        continue
       }
 
       const $selectedItem = $cookieFormFieldset.querySelector(
@@ -85,7 +85,7 @@ export default class CookiesPage extends Component {
       if ($selectedItem instanceof HTMLInputElement) {
         preferences[cookieType] = $selectedItem.value === 'yes'
       }
-    })
+    }
 
     // Save preferences to cookie and show success notification
     setConsentCookie(preferences)
@@ -96,7 +96,7 @@ export default class CookiesPage extends Component {
    * Show user preference
    *
    * @param {HTMLFieldSetElement} $cookieFormFieldset - Cookie form fieldset
-   * @param {import('./cookie-functions.mjs').ConsentPreferences | null} preferences - Consent preferences
+   * @param {import('./cookie-functions.mjs').ConsentPreferences | undefined} preferences - Consent preferences
    */
   showUserPreference($cookieFormFieldset, preferences) {
     const cookieType = this.getCookieType($cookieFormFieldset)

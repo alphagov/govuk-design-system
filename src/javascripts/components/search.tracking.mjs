@@ -36,6 +36,10 @@ export function trackConfirm(searchQuery, searchResults, result) {
   // it needs to be nullified first. Nullifying the ecommerce
   // object clears it and prevents multiple ecommerce events on a
   // page from affecting each other.
+
+  // Allow setting `analytics` to `null` because of how `null` vs `undefined`
+  // interacts with `JSON.stringify` and `JSON.parse`
+  // eslint-disable-next-line unicorn/no-null
   addToDataLayer({ ecommerce: null })
   addToDataLayer({
     event: 'select_item',
@@ -72,6 +76,10 @@ export function trackSearchResults(searchQuery, searchResults) {
   // it needs to be nullified first. Nullifying the ecommerce
   // object clears it and prevents multiple ecommerce events on a
   // page from affecting each other.
+
+  // Allow setting `analytics` to `null` because of how `null` vs `undefined`
+  // interacts with `JSON.stringify` and `JSON.parse`
+  // eslint-disable-next-line unicorn/no-null
   addToDataLayer({ ecommerce: null })
   addToDataLayer({
     event: 'view_item_list',

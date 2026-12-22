@@ -26,8 +26,8 @@ export default class Copy extends Component {
 
     this.$pre = this.$root.querySelector('pre')
 
-    /** @type {number | null} */
-    this.resetTimeoutId = null
+    /** @type {number | undefined} */
+    this.resetTimeoutId = undefined
 
     this.$button = document.createElement('button')
     this.$button.className = 'app-copy-button'

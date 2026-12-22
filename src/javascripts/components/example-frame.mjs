@@ -20,10 +20,10 @@ export default class ExampleFrame extends Component {
     super($module)
 
     // Initialise asap for eager iframes or browsers which don't support lazy loading
-    if (!('loading' in this.$root) || this.$root.loading !== 'lazy') {
-      this.initIFrameResizer()
-    } else {
+    if ('loading' in this.$root && this.$root.loading === 'lazy') {
       this.$root.addEventListener('load', this.initIFrameResizer)
+    } else {
+      this.initIFrameResizer()
     }
   }
 

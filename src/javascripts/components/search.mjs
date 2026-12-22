@@ -9,10 +9,10 @@ const TIMEOUT = 10 // Time to wait before giving up fetching the search index
 const STATE_DONE = 4 // XHR client readyState DONE
 
 // LunrJS Search index
-let searchIndex = null
-let documentStore = null
+let searchIndex
+let documentStore
 
-let statusMessage = null
+let statusMessage
 let searchQuery = ''
 
 let searchCallback = (searchResults) => {}
@@ -21,7 +21,7 @@ let searchCallback = (searchResults) => {}
 let searchResults = []
 
 // Timer that allows us to only fire events after a user has finished typing
-let inputDebounceTimer = null
+let inputDebounceTimer
 
 // We want to wait a bit before firing events to indicate that
 // someone is looking at a result and not that it's come up in passing.
@@ -30,7 +30,7 @@ const debounceTimeToWait = () => {
   // our tests do not run very slowly.
   // @ts-expect-error Property does not exist on window
   const timeout = window.__SITE_SEARCH_TRACKING_TIMEOUT
-  return timeout !== undefined ? timeout : 2000 // Milliseconds
+  return timeout === undefined ? 2000 : timeout // Milliseconds
 }
 
 /**
@@ -90,7 +90,7 @@ export default class Search extends Component {
     request.timeout = TIMEOUT * 1000
     statusMessage = 'Loading search index'
 
-    request.onreadystatechange = () => {
+    request.addEventListener('readystatechange', () => {
       if (request.readyState === STATE_DONE) {
         if (request.status === 200) {
           const response = request.responseText
@@ -103,7 +103,7 @@ export default class Search extends Component {
           statusMessage = 'Failed to load the search index'
         }
       }
-    }
+    })
 
     request.send()
   }

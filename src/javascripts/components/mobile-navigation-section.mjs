@@ -75,7 +75,7 @@ class MobileNavigationSection extends Component {
    * @param {boolean} value - Whether the section is expanded
    */
   set expanded(value) {
-    this.$button.setAttribute('aria-expanded', `${value}`)
+    this.$button.setAttribute('aria-expanded', value.toString())
 
     if (value) {
       this.$subnav.removeAttribute('hidden')
@@ -118,7 +118,14 @@ class MobileNavigationSection extends Component {
    * depending on the viewport width
    */
   setHiddenStates() {
-    if (!this.mql.matches) {
+    if (this.mql.matches) {
+      this.$root.parentElement.classList.remove(
+        'app-mobile-navigation-section__service-navigation-item'
+      )
+      setAttributes(this.$button, attributesForHidingButton)
+      this.$subnav.setAttribute('hidden', '')
+      this.$root.removeAttribute('hidden')
+    } else {
       this.$root.setAttribute('hidden', '')
       this.$root.parentElement.classList.add(
         'app-mobile-navigation-section__service-navigation-item'
@@ -128,13 +135,6 @@ class MobileNavigationSection extends Component {
       }
 
       removeAttributes(this.$button, Object.keys(attributesForHidingButton))
-    } else {
-      this.$root.parentElement.classList.remove(
-        'app-mobile-navigation-section__service-navigation-item'
-      )
-      setAttributes(this.$button, attributesForHidingButton)
-      this.$subnav.setAttribute('hidden', '')
-      this.$root.removeAttribute('hidden')
     }
   }
 }

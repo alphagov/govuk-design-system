@@ -7,7 +7,7 @@ module.exports = {
       files: ['**/*.md'],
       rules: {
         // Allow orphan CSS attributes in guidance for illustrative purposes
-        'no-invalid-position-declaration': null
+        'no-invalid-position-declaration': undefined
       }
     },
     {
@@ -15,7 +15,7 @@ module.exports = {
       files: ['**/extending-and-modifying-components/index.md'],
       rules: {
         // Allow markdown `*.md` CSS example with !important
-        'declaration-no-important': null
+        'declaration-no-important': undefined
       }
     },
     {
