@@ -251,7 +251,10 @@ export default defineConfig([
       // CommonJS file use `require` for importing so we don't need to force
       // them to use `process.getBuiltinModule` instead of it like an ES Module
       // would need to
-      'n/prefer-process-get-builtin-module': 'off'
+      'n/prefer-process-get-builtin-module': 'off',
+
+      // Allow `require` for CommonJS
+      'unicorn/prefer-module': 'off'
     }
   },
   {
@@ -411,7 +414,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/prefer-module': 'off',
       'unicorn/prefer-number-coercion': 'off',
       'unicorn/prefer-query-selector': 'off',
       'unicorn/prefer-scoped-selector': 'off',
