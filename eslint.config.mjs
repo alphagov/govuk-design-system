@@ -339,7 +339,10 @@ export default defineConfig([
       'unicorn/prefer-scoped-selector': 'off',
 
       // `structuredClone` doesn't meet our browser support
-      'unicorn/prefer-structured-clone': 'off'
+      'unicorn/prefer-structured-clone': 'off',
+
+      // `toggleAttribute` doesn't meet our browser support
+      'unicorn/prefer-toggle-attribute': 'off'
     }
   },
   {
@@ -422,7 +425,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/prefer-toggle-attribute': 'off',
       'unicorn/require-array-sort-compare': 'off',
       'unicorn/text-encoding-identifier-case': 'off',
 
