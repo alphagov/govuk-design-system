@@ -331,7 +331,12 @@ export default defineConfig([
       // A lot of our analytics have systems deeply tied to setting attributes
       // on `window`. This needs deeper thought to consider how we untangle
       // that in our analytics.
-      'unicorn/no-global-object-property-assignment': 'off'
+      'unicorn/no-global-object-property-assignment': 'off',
+
+      // `:scope` is available in almost all browsers in our browser support,
+      // but not Edge 16-18, which means technically it only meets Baseline
+      // widely available in Jan 2020 rather than 2015.
+      'unicorn/prefer-scoped-selector': 'off'
     }
   },
   {
@@ -414,7 +419,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/prefer-scoped-selector': 'off',
       'unicorn/prefer-simple-condition-first': 'off',
       'unicorn/prefer-simple-sort-comparator': 'off',
       'unicorn/prefer-spread': 'off',
