@@ -227,6 +227,6 @@ export default class AppTabs extends Component {
    * @returns {HTMLElement | null} Tab panel
    */
   getPanel(panelId) {
-    return document.getElementById(panelId)
+    return document.querySelector(`#${panelId}`)
   }
 }
