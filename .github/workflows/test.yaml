@@ -62,8 +62,11 @@ jobs:
           - description: JavaScript tests
             run: aa-exec --profile=chrome npx jest --color --maxWorkers=2
 
-          - description: Check broken links
+          - description: Check broken internal links
             run: npm run check-links
+
+          - description: Check broken external links
+            run: npm run check-external-links
 
     steps:
       - name: Checkout
