@@ -52,11 +52,11 @@ export function getCookie(name) {
   const cookies = document.cookie.split(';')
   for (let cookie of cookies) {
     while (cookie.charAt(0) === ' ') {
-      cookie = cookie.substring(1, cookie.length)
+      cookie = cookie.slice(1)
     }
 
     if (cookie.indexOf(nameEQ) === 0) {
-      return decodeURIComponent(cookie.substring(nameEQ.length))
+      return decodeURIComponent(cookie.slice(nameEQ.length))
     }
   }
 }
