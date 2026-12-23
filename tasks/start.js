@@ -49,7 +49,7 @@ metalsmith
       throw error
     }
 
-    if (!metalsmith.watch() || bs) {
+    if (bs || !metalsmith.watch()) {
       return
     }
 

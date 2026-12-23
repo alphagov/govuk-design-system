@@ -138,8 +138,8 @@ export default class AppTabs extends Component {
     // panel that's open by default–so make sure they actually exist before use
     if (
       $mobileTab &&
-      $mobileTab.parentElement &&
       $desktopTab &&
+      $mobileTab.parentElement &&
       $desktopTab.parentElement
     ) {
       $mobileTab.setAttribute('aria-expanded', 'true')
@@ -173,8 +173,8 @@ export default class AppTabs extends Component {
     // panel that's open by default–so make sure they actually exist before use
     if (
       $mobileTab &&
-      $mobileTab.parentElement &&
       $desktopTab &&
+      $mobileTab.parentElement &&
       $desktopTab.parentElement
     ) {
       $mobileTab.setAttribute('aria-expanded', 'false')
