@@ -336,7 +336,10 @@ export default defineConfig([
       // `:scope` is available in almost all browsers in our browser support,
       // but not Edge 16-18, which means technically it only meets Baseline
       // widely available in Jan 2020 rather than 2015.
-      'unicorn/prefer-scoped-selector': 'off'
+      'unicorn/prefer-scoped-selector': 'off',
+
+      // `structuredClone` doesn't meet our browser support
+      'unicorn/prefer-structured-clone': 'off'
     }
   },
   {
@@ -419,7 +422,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/prefer-structured-clone': 'off',
       'unicorn/prefer-ternary': 'off',
       'unicorn/prefer-toggle-attribute': 'off',
       'unicorn/require-array-sort-compare': 'off',
