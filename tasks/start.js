@@ -49,28 +49,26 @@ metalsmith
       throw error
     }
 
-    if (metalsmith.watch()) {
-      if (bs) {
-        return
-      }
-
-      setupNunjucksWatcher()
-
-      // Setup synchronised browser testing
-      bs = browserSync.create()
-
-      bs.init({
-        ...browserSyncConfig,
-
-        // Configure output to watch for reloads
-        files: [
-          join(paths.public, '**/*.html'),
-          join(paths.public, 'javascripts/**/*.js'),
-          join(paths.public, 'stylesheets/**/*.css')
-        ],
-
-        // Serve files from directory
-        server: paths.public
-      })
+    if (!metalsmith.watch() || bs) {
+      return
     }
+
+    setupNunjucksWatcher()
+
+    // Setup synchronised browser testing
+    bs = browserSync.create()
+
+    bs.init({
+      ...browserSyncConfig,
+
+      // Configure output to watch for reloads
+      files: [
+        join(paths.public, '**/*.html'),
+        join(paths.public, 'javascripts/**/*.js'),
+        join(paths.public, 'stylesheets/**/*.css')
+      ],
+
+      // Serve files from directory
+      server: paths.public
+    })
   })
