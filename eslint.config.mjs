@@ -425,7 +425,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/require-array-sort-compare': 'off',
       'unicorn/text-encoding-identifier-case': 'off',
 
       // The following only trigger for files not currently targeted by our
