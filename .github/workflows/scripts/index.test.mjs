@@ -22,13 +22,13 @@ const mockFilesList = [
 const mockParentDirectory = 'mock-files/govuk-design-system'
 // Pass in all the files from `mockFileList` plus a Button changelog which we
 // use when testing `getFilesWithUnchangedSiblings`
-const mockFilesystem = [
+const mockFilesystem = new Set([
   `${mockParentDirectory}/${mockFilesList[0]}`,
   `${mockParentDirectory}/${mockFilesList[1]}`,
   `${mockParentDirectory}/${mockFilesList[2]}`,
   `${mockParentDirectory}/${mockFilesList[3]}`,
   `${mockParentDirectory}/src/components/button/changelog.yml`
-]
+])
 
 describe('Github action helpers', () => {
   describe('getFilesFromDiff', () => {
@@ -76,9 +76,7 @@ describe('Github action helpers', () => {
     beforeEach(() => {
       jest
         .mocked(fs.existsSync)
-        .mockImplementation((file) =>
-          Boolean(mockFilesystem.find((mockFile) => mockFile === file))
-        )
+        .mockImplementation((file) => mockFilesystem.has(file))
     })
 
     it('returns any files that have siblings which exist but are not in the list of changed files', () => {

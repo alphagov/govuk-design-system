@@ -100,12 +100,10 @@ export default class CookiesPage extends Component {
    */
   showUserPreference($cookieFormFieldset, preferences) {
     const cookieType = this.getCookieType($cookieFormFieldset)
-    let hasPreference = false
-
-    if (cookieType && preferences && preferences[cookieType] !== undefined) {
-      hasPreference = preferences[cookieType]
-    }
-
+    const hasPreference =
+      cookieType && preferences && preferences[cookieType] !== undefined
+        ? preferences[cookieType]
+        : false
     const radioValue = hasPreference ? 'yes' : 'no'
 
     /** @satisfies {HTMLInputElement | null} */

@@ -251,7 +251,10 @@ export default defineConfig([
       // CommonJS file use `require` for importing so we don't need to force
       // them to use `process.getBuiltinModule` instead of it like an ES Module
       // would need to
-      'n/prefer-process-get-builtin-module': 'off'
+      'n/prefer-process-get-builtin-module': 'off',
+
+      // Allow `require` for CommonJS
+      'unicorn/prefer-module': 'off'
     }
   },
   {
@@ -328,7 +331,18 @@ export default defineConfig([
       // A lot of our analytics have systems deeply tied to setting attributes
       // on `window`. This needs deeper thought to consider how we untangle
       // that in our analytics.
-      'unicorn/no-global-object-property-assignment': 'off'
+      'unicorn/no-global-object-property-assignment': 'off',
+
+      // `:scope` is available in almost all browsers in our browser support,
+      // but not Edge 16-18, which means technically it only meets Baseline
+      // widely available in Jan 2020 rather than 2015.
+      'unicorn/prefer-scoped-selector': 'off',
+
+      // `structuredClone` doesn't meet our browser support
+      'unicorn/prefer-structured-clone': 'off',
+
+      // `toggleAttribute` doesn't meet our browser support
+      'unicorn/prefer-toggle-attribute': 'off'
     }
   },
   {
@@ -411,24 +425,6 @@ export default defineConfig([
       'regexp/no-super-linear-move': 'off',
       'regexp/no-unused-capturing-group': 'off',
       'regexp/prefer-named-capture-group': 'off',
-      'unicorn/prefer-array-some': 'off',
-      'unicorn/prefer-combined-guards': 'off',
-      'unicorn/prefer-continue': 'off',
-      'unicorn/prefer-default-parameters': 'off',
-      'unicorn/prefer-early-return': 'off',
-      'unicorn/prefer-module': 'off',
-      'unicorn/prefer-number-coercion': 'off',
-      'unicorn/prefer-query-selector': 'off',
-      'unicorn/prefer-scoped-selector': 'off',
-      'unicorn/prefer-simple-condition-first': 'off',
-      'unicorn/prefer-simple-sort-comparator': 'off',
-      'unicorn/prefer-spread': 'off',
-      'unicorn/prefer-string-slice': 'off',
-      'unicorn/prefer-structured-clone': 'off',
-      'unicorn/prefer-ternary': 'off',
-      'unicorn/prefer-toggle-attribute': 'off',
-      'unicorn/require-array-sort-compare': 'off',
-      'unicorn/text-encoding-identifier-case': 'off',
 
       // The following only trigger for files not currently targeted by our
       // linting config. Removing them won't trigger failures if you run

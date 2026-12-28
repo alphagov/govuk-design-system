@@ -196,46 +196,48 @@ export default class Search extends Component {
     }
 
     // Add rest of the data here to build the item
-    if (result) {
-      const resultElement = document.createElement('span')
-      resultElement.textContent = result.title
-
-      // Title split into words
-      const words = result.title.match(/\w+/gu) || []
-
-      // Title words that start with the query
-      const matchedWords = startsWithFilter(words, searchQuery)
-
-      // Only show a matching alias if there are no matches in the title
-      if (matchedWords.length === 0 && result.aliases) {
-        const aliases = result.aliases.split(', ')
-
-        // Aliases containing words that start with the query
-        const matchedAliases = aliases.filter(
-          (alias) =>
-            startsWithFilter(alias.match(/\w+/gu) || [], searchQuery).length > 0
-        )
-
-        if (matchedAliases.length > 0) {
-          const aliasesContainer = document.createElement('span')
-          aliasesContainer.className = 'app-site-search__aliases'
-          aliasesContainer.textContent = matchedAliases.join(', ')
-          resultElement.appendChild(aliasesContainer)
-        }
-      }
-
-      const section = document.createElement('span')
-      section.className = 'app-site-search--section'
-      section.innerHTML = result.section
-
-      const visuallyHiddenComma = document.createElement('span')
-      visuallyHiddenComma.className = 'govuk-visually-hidden'
-      visuallyHiddenComma.innerHTML = ', '
-
-      resultElement.appendChild(visuallyHiddenComma)
-      resultElement.appendChild(section)
-      return resultElement.innerHTML
+    if (!result) {
+      return
     }
+
+    const resultElement = document.createElement('span')
+    resultElement.textContent = result.title
+
+    // Title split into words
+    const words = result.title.match(/\w+/gu) || []
+
+    // Title words that start with the query
+    const matchedWords = startsWithFilter(words, searchQuery)
+
+    // Only show a matching alias if there are no matches in the title
+    if (matchedWords.length === 0 && result.aliases) {
+      const aliases = result.aliases.split(', ')
+
+      // Aliases containing words that start with the query
+      const matchedAliases = aliases.filter(
+        (alias) =>
+          startsWithFilter(alias.match(/\w+/gu) || [], searchQuery).length > 0
+      )
+
+      if (matchedAliases.length > 0) {
+        const aliasesContainer = document.createElement('span')
+        aliasesContainer.className = 'app-site-search__aliases'
+        aliasesContainer.textContent = matchedAliases.join(', ')
+        resultElement.appendChild(aliasesContainer)
+      }
+    }
+
+    const section = document.createElement('span')
+    section.className = 'app-site-search--section'
+    section.innerHTML = result.section
+
+    const visuallyHiddenComma = document.createElement('span')
+    visuallyHiddenComma.className = 'govuk-visually-hidden'
+    visuallyHiddenComma.innerHTML = ', '
+
+    resultElement.appendChild(visuallyHiddenComma)
+    resultElement.appendChild(section)
+    return resultElement.innerHTML
   }
 }
 

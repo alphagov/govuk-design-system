@@ -63,7 +63,7 @@ export function getFilesWithUnchangedSiblings(
     return (
       file.endsWith(child) &&
       existsSync(`${parentDirectory}/${siblingPath}`) &&
-      !files.find((subfile) => subfile === siblingPath)
+      !files.includes(siblingPath)
     )
   })
 

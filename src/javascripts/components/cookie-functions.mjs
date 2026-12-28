@@ -52,11 +52,11 @@ export function getCookie(name) {
   const cookies = document.cookie.split(';')
   for (let cookie of cookies) {
     while (cookie.charAt(0) === ' ') {
-      cookie = cookie.substring(1, cookie.length)
+      cookie = cookie.slice(1)
     }
 
     if (cookie.indexOf(nameEQ) === 0) {
-      return decodeURIComponent(cookie.substring(nameEQ.length))
+      return decodeURIComponent(cookie.slice(nameEQ.length))
     }
   }
 }
@@ -69,24 +69,26 @@ export function getCookie(name) {
  * @param {{ days?: number }} [options] - Cookie options
  */
 export function setCookie(name, value, options) {
-  if (userAllowsCookie(name)) {
-    if (options === undefined) {
-      options = { days: 30 }
-    }
-
-    let cookieString = `${name}=${value}; path=/`
-    if (options.days) {
-      const date = new Date()
-      date.setTime(date.getTime() + options.days * 24 * 60 * 60 * 1000)
-      cookieString += `; expires=${date.toUTCString()}`
-    }
-
-    if (document.location.protocol === 'https:') {
-      cookieString += `; Secure`
-    }
-
-    document.cookie = cookieString
+  if (!userAllowsCookie(name)) {
+    return
   }
+
+  if (options === undefined) {
+    options = { days: 30 }
+  }
+
+  let cookieString = `${name}=${value}; path=/`
+  if (options.days) {
+    const date = new Date()
+    date.setTime(date.getTime() + options.days * 24 * 60 * 60 * 1000)
+    cookieString += `; expires=${date.toUTCString()}`
+  }
+
+  if (document.location.protocol === 'https:') {
+    cookieString += `; Secure`
+  }
+
+  document.cookie = cookieString
 }
 
 /**
@@ -95,15 +97,17 @@ export function setCookie(name, value, options) {
  * @param {string} name - Cookie name
  */
 export function deleteCookie(name) {
-  if (getCookie(name) !== undefined) {
-    // Cookies need to be deleted in the same level of specificity in which they were set
-    // If a cookie was set with a specified domain, it needs to be specified when deleted
-    // If a cookie wasn't set with the domain attribute, it shouldn't be there when deleted
-    // You can't tell if a cookie was set with a domain attribute or not, so try both options
-    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`
-    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=${window.location.hostname};path=/`
-    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=.${window.location.hostname};path=/`
+  if (getCookie(name) === undefined) {
+    return
   }
+
+  // Cookies need to be deleted in the same level of specificity in which they were set
+  // If a cookie was set with a specified domain, it needs to be specified when deleted
+  // If a cookie wasn't set with the domain attribute, it shouldn't be there when deleted
+  // You can't tell if a cookie was set with a domain attribute or not, so try both options
+  document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`
+  document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=${window.location.hostname};path=/`
+  document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;domain=.${window.location.hostname};path=/`
 }
 
 /**
@@ -190,12 +194,8 @@ export function resetCookies() {
     JSON.parse(JSON.stringify(DEFAULT_COOKIE_CONSENT))
 
   for (const cookieType in options) {
-    if (cookieType === 'version') {
-      continue
-    }
-
     // Essential cookies cannot be deselected, ignore this cookie type
-    if (cookieType === 'essential') {
+    if (cookieType === 'version' || cookieType === 'essential') {
       continue
     }
 

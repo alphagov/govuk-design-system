@@ -37,13 +37,15 @@ const { links, passed } = await checker.check({
 })
 
 for (const { url, status, state } of links) {
-  if (state === LinkState.BROKEN) {
-    const label =
-      status && status >= 200 && status < 300 && url.includes('#')
-        ? 'BROKEN FRAGMENT'
-        : status || 'No response'
-    console.error(styleText('red', `[${label}]`), url)
+  if (state !== LinkState.BROKEN) {
+    continue
   }
+
+  const label =
+    status && status >= 200 && status < 300 && url.includes('#')
+      ? 'BROKEN FRAGMENT'
+      : status || 'No response'
+  console.error(styleText('red', `[${label}]`), url)
 }
 
 if (!passed) {
