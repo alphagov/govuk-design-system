@@ -22,6 +22,13 @@ describe('Component page', () => {
     await setup()
   })
 
+  it('gives the links the tab role and makes the list items presentational', async () => {
+    const $tabs = await $module.$$(
+      '[role="tablist"] > li[role="presentation"] > a[role="tab"]'
+    )
+    expect($tabs).toHaveLength(2)
+  })
+
   describe('when JavaScript is unavailable or fails', () => {
     it('falls back to making the containers visible', async () => {
       await page.setJavaScriptEnabled(false)
