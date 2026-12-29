@@ -63,10 +63,10 @@ module.exports = defineConfig({
     // https://github.com/alphagov/govuk-design-system/pull/522
     'wcag/h32': 'off',
 
-    // HTML Validate prefers `role="none"` whereas we make heavy use of
-    // `role="presentation"`. Turn this off TEMPORARILY to so that we can keep
-    // HTML Validate up to date and investigate this in our own time.
-    'presentation-role-style': 'off'
+    // The roles are synonyms. Keep using "presentation" for compatibility
+    // with older browsers that do not support "none".
+    // https://www.w3.org/TR/wai-aria-1.2/#presentation
+    'presentation-role-style': ['error', { prefer: 'presentation' }]
   },
   elements: [
     'html5',
