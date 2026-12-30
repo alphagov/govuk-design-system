@@ -1,5 +1,5 @@
 ---
-title: Checkboxes change history
+title: Checkboxes history
 parent: Checkboxes
 layout: layout-pane.njk
 ---

@@ -19,49 +19,66 @@
       items: getAncestorPages(permalink)
     }) }}
     <main id="main-content" class="app-content" role="main">
-      <h1 class="govuk-heading-xl {%- if status %} govuk-!-margin-bottom-5{% endif %}">
-        {% if includeThemeInPageHeading or currentSubpage %}
-        <span class="govuk-caption-xl">
-          {% if includeThemeInPageHeading %}
-          {{ theme | replace("…", "") }}
-          {% elif currentSubpage %}
-          {{ parent }}
+      <div class="app-info-box">
+        <h1 class="govuk-heading-xl {%- if status %} govuk-!-margin-bottom-5{% endif %}">
+          {% if includeThemeInPageHeading or currentSubpage %}
+            {% if includeThemeInPageHeading %}
+            <span class="govuk-caption-xl">
+            {{ theme | replace("…", "") }}
+            </span>
+            {% elif currentSubpage %}
+            {{ parent }}
+            {% endif %}
           {% endif %}
-        </span>
-        {% endif %}
-        {{ currentSubpage.pageTitle if currentSubpage else title }}
-      </h1>
+          {{ currentSubpage.pageTitle if currentSubpage else title }}
+        </h1>
 
-      {# Status callout #}
-      {% set statusTag = (status.type if status.type else status) | slugify if status %}
-      {%- if statusTag == "trial" %}
-        {{ statusCallout(status) }}
-      {%- endif %}
+        {# Status callout #}
+        {% set statusTag = (status.type if status.type else status) | slugify if status %}
+        {%- if statusTag == "trial" %}
+          {{ statusCallout(status) }}
+        {%- endif %}
 
-      {% if showPageNav or (subpages | length) %}
-        <ul class="app-page-navigation">
-          {% if (subpages | length) %}
-            {% for subpage in subpages %}
-              <li class="app-page-navigation__item">
-                <a class="govuk-link" href="/{{ permalink }}/{{ subpage.url}}/">
-                  {{ subpage.label }}<span class="govuk-visually-hidden"> for {{ subitem.label }}</span>
-                </a>
-              </li>
-            {% endfor %}
-          {% endif %}
-          {% if showPageNav %}
-            {% for heading in headings %}
-              {% if heading.depth == 2 %}
+        {% if showPageNav or (subpages | length) %}
+          <ul class="app-page-navigation">
+            {% if (subpages | length) %}
+              {% for subpage in subpages %}
                 <li class="app-page-navigation__item">
-                  <a class="govuk-link" href="#{{ heading.url}}">
-                    {{ heading.text }}
+                  <a class="govuk-link" href="/{{ permalink }}/{{ subpage.url}}/">
+                    {{ subpage.label }}<span class="govuk-visually-hidden"> for {{ subitem.label }}</span>
                   </a>
                 </li>
-              {% endif %}
-            {% endfor %}
-          {% endif %}
-        </ul>
-      {% endif %}
+              {% endfor %}
+            {% endif %}
+            {% if showPageNav %}
+              {% for heading in headings %}
+                {% if heading.depth == 2 %}
+                  <li class="app-page-navigation__item">
+                    <a class="govuk-link" href="#{{ heading.url}}">
+                      {{ heading.text }}
+                    </a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          </ul>
+        {% endif %}
+
+        {% if title == "Checkboxes" or title == "Checkboxes history" or title == "Checkboxes nunjucks" %}
+          <ul class="app-guidance-tabs">
+            <li class="app-guidance-tabs__item{% if title == "Checkboxes" %} app-guidance-tabs__item--current{% endif %}">
+              <a href="/components/checkboxes" class="app-guidance-tabs__link">Guidance</a>
+            </li>
+            <li class="app-guidance-tabs__item{% if title == "Checkboxes history" %} app-guidance-tabs__item--current{% endif %}">
+              <a href="/components/checkboxes/history" class="app-guidance-tabs__link">History</a>
+            </li>
+            <li class="app-guidance-tabs__item{% if title == "Checkboxes nunjucks" %} app-guidance-tabs__item--current{% endif %}">
+              <a href="/components/checkboxes/nunjucks" class="app-guidance-tabs__link">Use with Nunjucks</a>
+            </li>
+          </ul>
+        {% endif %}
+
+      </div>
 
       <div class="app-prose-scope">
         {% if currentSubpage and currentSubpage.url == 'nunjucks' %}
