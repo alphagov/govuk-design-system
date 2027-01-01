@@ -83,7 +83,7 @@
     "js-yaml": "^5.5.0",
     "jstransformer-marked": "^1.4.0",
     "linkinator": "^8.1.0",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.1",
     "marked": "^18.3.0",
     "marked-gfm-heading-id": "^4.1.4",
     "marked-highlight": "^2.2.4",
