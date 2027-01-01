@@ -91,7 +91,7 @@
     "metalsmith": "^2.7.0",
     "metalsmith-canonical": "^1.2.0",
     "micromatch": "^4.0.8",
-    "nunjucks": "^3.2.4",
+    "nunjucks": "^3.2.5",
     "outdent": "^0.8.0",
     "postcss-markdown": "^2.0.0",
     "postcss-scss": "^4.0.9",
@@ -114,7 +114,7 @@
     "@types/jest": "^30.0.0",
     "@types/jest-axe": "^3.5.9",
     "@types/node": "^24.19.2",
-    "@types/nunjucks": "^3.2.6",
+    "@types/nunjucks": "^3.2.7",
     "@types/slug": "^5.0.9"
   },
   "engines": {
