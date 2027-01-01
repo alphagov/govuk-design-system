@@ -95,7 +95,7 @@
     "outdent": "^0.8.0",
     "postcss-markdown": "^2.0.0",
     "postcss-scss": "^4.0.9",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "puppeteer": "^25.19.0",
     "rollup": "^4.69.0",
     "sass": "^1.108.2",
